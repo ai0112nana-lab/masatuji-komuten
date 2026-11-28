@@ -22,7 +22,7 @@
          - Spacing rules: photo sections 140px / info sections 80px.
          - Motion (only these, done carefully):
            1) hero clip-path expansion + line-mask headline rise
-           2) works hover de-focus + staggered filter re-flow
+           2) works: photos always full color; hover only slightly zooms the touched photo + staggered filter re-flow
            3) flow: pinned horizontal scroll (PC) / stacked (mobile)
            4) orange page wipe
            + small hero parallax, ghost type drift, detail meta draw
@@ -269,12 +269,11 @@
       .work-grid-broken{display:grid;grid-template-columns:1fr 1fr;gap:64px 36px}
       .work-card{
         background:none;border:none;cursor:pointer;padding:0;text-align:left;width:100%;color:inherit;font:inherit;display:block;
-        transition:filter .4s ease,opacity .4s ease,transform .5s cubic-bezier(.2,.8,.3,1);
+        transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.3,1);
       }
       .work-card.is-wide{grid-column:1/-1}
       .work-card.is-wide .ph{aspect-ratio:21/9}
       .work-card.offset{transform:translateY(52px)}
-      .work-grid-broken:hover .work-card:not(:hover){filter:saturate(.3) opacity(.55)}
       .work-card .ph{overflow:hidden;aspect-ratio:3/2;background:var(--warm);display:block}
       .work-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,.8,.3,1)}
       .work-card:hover img{transform:scale(1.045)}
@@ -398,7 +397,6 @@
       .ba-item{margin:0}
       .ba-item .ph{overflow:hidden;aspect-ratio:3/2;position:relative}
       .ba-item img{width:100%;height:100%;object-fit:cover}
-      .ba-item.before img{filter:saturate(.3) brightness(.94) sepia(.18)}
       .ba-tag{position:absolute;top:12px;left:12px;background:rgba(27,17,8,.88);color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:4px 12px}
       .ba-item figcaption{font-size:12.5px;color:var(--ink-2);margin-top:8px}
 
@@ -572,7 +570,6 @@
         html.js .flow-pin-wrap.tall .flow-pin-sticky{position:static;height:auto;display:block;overflow:visible}
         html.js .flow-pin-wrap.tall .flow-track{display:grid;grid-template-columns:repeat(2,1fr);width:auto;transform:none!important}
         html.js .flow-pin-wrap.tall .flow-card{width:auto}
-        .work-grid-broken:hover .work-card:not(:hover){filter:none}
         html.js .detail-spec tr{opacity:1;transform:none}
         html.js .work-card.pre{opacity:1;transform:none}
       }
