@@ -230,7 +230,7 @@
       .svc-block.reverse .svc-text{order:1}
       .svc-photo{margin:0;overflow:hidden;background:var(--warm);aspect-ratio:3/2}
       .svc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
-      .svc-block:hover .svc-photo img{transform:scale(1.03)}
+      .svc-photo:hover img{transform:scale(1.03)}
       .svc-text{min-width:0}
       .svc-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
       .svc-num{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:24px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -266,7 +266,9 @@
          3:2 photo (always full color) / category + region label row /
          two-line title / data row pinned to the bottom / tags (works page only).
          No boxes, no radius, no shadows — photos and text sit on the ground.
-         Hover touches ONLY the hovered card: photo scale 1.04 + orange title.
+         The photo zooms (scale 1.04) only while the pointer is on the
+         photo itself — hovering the card's text never zooms it. The
+         orange title still answers a hover anywhere on the card.
          Other cards are never grayed, dimmed, lifted or shadowed. */
       .works-layout{position:relative;z-index:1}
       .works-tabs{
@@ -290,7 +292,7 @@
       }
       .work-card .ph{overflow:hidden;aspect-ratio:3/2;background:var(--warm);display:block;flex-shrink:0}
       .work-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-      .work-card:hover img{transform:scale(1.04)}
+      .work-card .ph:hover img{transform:scale(1.04)}
       .work-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
       .work-body{display:flex;flex-direction:column;flex:1;padding:16px 0 0}
       .work-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
