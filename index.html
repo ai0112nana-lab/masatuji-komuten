@@ -403,8 +403,235 @@
       }
 
     </style>
+    <style>
+      /* ===== Redesign v3: orange-forward, high-readability, motion ===== */
+      :root{
+        --kaki:#E8640C;
+        --kaki-bright:#FF7D1A;
+        --kaki-dark:#B44E08;
+        --kaki-soft:#FFE8D1;
+        --kaki-pale:#FFF3E4;
+        --cream:#FFFBF4;
+        --warm:#FBEEDC;
+        --ink:#1D130B;
+        --ink-2:#33241A;
+        --muted:#5D4A3B;
+        --line:#EBD9C3;
+        --line-dark:#D9B98F;
+        --dark:#221409;
+        --dark-2:#33200F;
+        --dark-3:#4A2E16;
+        --shadow:0 24px 60px rgba(180,78,8,.18);
+        --shadow-sm:0 10px 30px rgba(180,78,8,.14);
+        --grad:linear-gradient(120deg,#FF7D1A 0%,#ED6410 55%,#C8540A 100%);
+        --grad-soft:linear-gradient(120deg,#FFF3E4,#FFE3C2);
+      }
+      ::selection{background:#FF7D1A;color:#fff}
+      body{font-size:16.5px;color:var(--ink);background:var(--cream)}
+      p{color:var(--ink-2)}
+      .wrap{max-width:1200px}
+
+      /* scroll progress */
+      #scrollProgress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:200;transition:width .08s linear}
+
+      /* header */
+      header.site{background:rgba(255,251,244,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+      header.site.scrolled{box-shadow:0 10px 34px rgba(60,30,5,.14)}
+      header.site::before{height:5px;background:var(--grad)}
+      .logo-mark{background:var(--grad);border-radius:10px;font-size:24px;box-shadow:0 8px 20px rgba(237,100,16,.35)}
+      .logo-mark::after{border-radius:7px;border-color:rgba(255,255,255,.45)}
+      .logo-name{font-size:21px}
+      nav.main a{font-size:14.5px;color:var(--ink-2);border-radius:999px;padding:10px 13px}
+      nav.main a:hover{color:var(--kaki-dark);background:var(--kaki-pale)}
+      nav.main a[aria-current="page"]{color:#fff;background:var(--dark)}
+      nav.main a[aria-current="page"]::after{display:none}
+      .header-tel .num{color:var(--kaki-dark);font-size:19px}
+      .btn{background:var(--grad);border:none;border-radius:999px;padding:14px 30px;box-shadow:0 10px 24px rgba(237,100,16,.32);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+      .btn:hover{background:linear-gradient(120deg,#FF8A33,#F06A0E 60%,#D95D09);transform:translateY(-2px);box-shadow:0 16px 32px rgba(237,100,16,.38)}
+      .btn:active{transform:translateY(0)}
+      .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+      .btn.ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+      .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #FF7D1A;outline-offset:2px}
+
+      /* hero */
+      .hero{background:var(--dark)}
+      .hero-photo{height:min(78vh,660px)}
+      .hero-photo::after{background:linear-gradient(180deg,rgba(34,20,9,.05) 40%,rgba(34,20,9,.55) 100%)}
+      .hero-photo img{animation:kenburns 18s ease-in-out infinite alternate}
+      @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+      .hero-card{margin-top:-110px}
+      .hero-card-in{border-top:none;border-radius:20px;padding:48px 52px 40px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+      .hero-card-in::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--grad)}
+      .hero-eyebrow{background:var(--kaki-pale);color:var(--kaki-dark);border:1px solid #FFD9B0;border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:.08em}
+      .hero-eyebrow::before{display:none}
+      .hero h1{font-size:clamp(38px,5.6vw,58px);line-height:1.28}
+      .hero h1 .accent{color:var(--kaki);background:linear-gradient(transparent 68%,#FFD9AE 68%);padding:0 .06em}
+      .hero p.lead{font-size:16.5px;color:var(--ink-2);line-height:1.95}
+      .hero-stats{display:flex;gap:0;width:100%;border-top:2px solid var(--kaki-pale);margin-top:8px;padding-top:22px;flex-wrap:wrap}
+      .hero-stat{flex:1 1 150px;text-align:center;padding:0 10px}
+      .hero-stat + .hero-stat{border-left:1px solid var(--line)}
+      .hero-stat .num{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:34px;color:var(--kaki);line-height:1.15;font-variant-numeric:tabular-nums}
+      .hero-stat .num small{font-size:17px;margin-left:2px}
+      .hero-stat .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+
+      /* marquee */
+      .marquee{background:var(--grad);color:#fff;overflow:hidden;padding:13px 0;margin-top:64px;transform:rotate(-.6deg) scale(1.01);box-shadow:0 14px 30px rgba(237,100,16,.25)}
+      .marquee-track{display:flex;gap:0;width:max-content;animation:marquee 30s linear infinite;font-weight:900;letter-spacing:.14em;font-size:14px;white-space:nowrap}
+      .marquee-track span{padding:0 22px}
+      .marquee-track i{font-style:normal;opacity:.75}
+      @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+      /* sections */
+      section.block{padding:104px 0}
+      section.block.alt{background:#fff}
+      section.block.warm{background:var(--warm)}
+      .sec-head{margin-bottom:48px}
+      .sec-head .en{background:var(--grad);color:#fff;border-radius:999px;padding:5px 16px;font-size:11.5px;letter-spacing:.22em;box-shadow:0 6px 16px rgba(237,100,16,.3)}
+      .sec-head .en::after,.sec-head.center .en::before{display:none}
+      .sec-head h2{font-size:clamp(30px,4vw,40px);margin:16px 0 14px;line-height:1.4}
+      .sec-head p{color:var(--muted);font-size:16px;line-height:1.9}
+      .more-link{color:var(--kaki-dark);font-size:15px}
+      .more-link:hover{color:var(--kaki)}
+
+      /* reveal animation */
+      .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+      .reveal.in{opacity:1;transform:none}
+      .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+      /* points */
+      .points{gap:22px;border:none;grid-template-columns:repeat(3,1fr)}
+      .point{background:#fff;border:1px solid var(--line);border-top:5px solid var(--kaki-bright);border-radius:16px;padding:36px 30px 38px;box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
+      .point:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+      .point .no{font-size:30px;color:var(--kaki);letter-spacing:.04em}
+      .point h3{font-size:20px}
+      .point p{color:var(--muted);font-size:15.5px}
+
+      /* services */
+      .svc-card{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
+      .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--line-dark)}
+      .svc-card img{transition:transform .6s ease}
+      .svc-card:hover img{transform:scale(1.05)}
+      .svc-card{overflow:hidden}
+      .tag{background:var(--kaki-pale);border-color:#FFD9B0;color:var(--kaki-dark)}
+      .svc-detail{border-radius:18px;box-shadow:var(--shadow-sm)}
+      .menu-list li::before{background:var(--kaki);height:2.5px;width:9px}
+
+      /* works */
+      .work-card{border-radius:16px;box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease,opacity .3s ease}
+      .work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--line-dark)}
+      .work-card img{transition:transform .6s ease}
+      .work-card:hover img{transform:scale(1.06)}
+      .work-card.hide{opacity:0;transform:scale(.96);pointer-events:none;position:absolute;visibility:hidden}
+      .work-cat{background:var(--grad);border-radius:999px;padding:4px 12px}
+      .work-detail-photo{border-radius:18px}
+      .filter-btn{border:2px solid var(--line-dark);background:#fff;font-size:14.5px;padding:10px 24px;transition:all .2s ease}
+      .filter-btn:hover{border-color:var(--kaki);color:var(--kaki-dark);transform:translateY(-1px)}
+      .filter-btn[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(237,100,16,.3)}
+      .filter-count{font-weight:700;color:var(--muted);font-size:14px;margin:-14px 0 26px}
+      .filter-count strong{color:var(--kaki-dark);font-size:17px}
+
+      /* flow */
+      .flow-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
+      .flow-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+      .flow-item .step-no{font-size:40px;color:var(--kaki)}
+      .flow-item .step-no::after{background:var(--grad);height:3px;width:36px;border-radius:2px}
+      .flow-item p{color:var(--muted);font-size:14.5px}
+
+      /* news */
+      .news-list{border-top:2px solid var(--ink)}
+      .news-item{padding:22px 8px;border-radius:10px;transition:background .2s ease}
+      .news-item:hover{background:var(--kaki-pale)}
+      .news-date{color:var(--kaki-dark)}
+      .news-item p{color:var(--ink-2);font-size:15.5px}
+
+      /* CTA: orange gradient band */
+      .cta-band{background:var(--grad);border-radius:20px;color:#FFF3E4;box-shadow:0 24px 50px rgba(237,100,16,.35);padding:56px 52px}
+      .cta-band::before{display:none}
+      .cta-band h2{color:#fff}
+      .cta-band p{color:#FFE7CE}
+      .cta-band .btn{background:#fff;border-color:#fff;color:var(--kaki-dark);box-shadow:0 12px 26px rgba(90,35,0,.25)}
+      .cta-band .btn:hover{background:var(--dark);border-color:var(--dark);color:#fff}
+      .cta-band .tel-big a:hover{color:#FFE0BD}
+
+      /* sub page hero */
+      .page-hero{background:linear-gradient(125deg,#221409 55%,#7A3806 88%,#C8540A 100%);padding:76px 0 68px}
+      .page-hero .en{background:rgba(255,125,26,.18);border:1px solid rgba(255,125,26,.55);color:#FFB066;border-radius:999px;padding:5px 16px;width:max-content}
+      .page-hero .en::after{display:none}
+      .page-hero h1{font-size:clamp(32px,4.4vw,44px)}
+      .page-hero p{color:#E8D9C6;font-size:16px}
+
+      /* about */
+      .philosophy{background:linear-gradient(135deg,#2A1808,#8A4208 75%,#C8540A);border-radius:20px;padding:64px 52px;box-shadow:var(--shadow)}
+      .philosophy .big .accent{color:#FFB066}
+      .philosophy p{color:#F3E3CE;font-size:16px}
+      table.spec{border-radius:14px;box-shadow:var(--shadow-sm)}
+      table.spec th{background:var(--kaki-pale);color:var(--kaki-dark)}
+      table.spec td{color:var(--ink-2)}
+      .greeting p{color:var(--muted);font-size:16px}
+
+      /* faq */
+      details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(180,78,8,.06)}
+      .faq-list{border-top:none;display:grid;gap:0}
+      details.faq summary{padding:22px 20px;font-size:16.5px}
+      details.faq summary .q{background:var(--grad)}
+      details.faq .a{padding:0 20px 24px 64px;color:var(--muted);font-size:15.5px}
+      details.faq[open ]{border-color:var(--line-dark)}
+
+      /* contact */
+      form.contact{border-radius:18px;box-shadow:var(--shadow-sm);padding:42px 44px}
+      .req{background:var(--grad)}
+      .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:3px solid rgba(255,125,26,.45);border-color:var(--kaki)}
+      .radio-chip input:checked + span{background:var(--grad);border-color:transparent;color:#fff}
+      .side-card{background:linear-gradient(160deg,#2A1808,#4A2408);border-radius:18px;box-shadow:var(--shadow)}
+      .side-card dt{color:#FFB066}
+      .thanks{border-radius:18px}
+      .thanks .mark{background:var(--grad);box-shadow:0 12px 26px rgba(237,100,16,.35)}
+
+      /* footer */
+      footer.site{background:linear-gradient(180deg,#221409,#180D04)}
+      footer.site h4{color:#FFB066}
+      footer.site .logo-mark{background:var(--grad);color:#fff}
+      footer.site .logo-mark::after{border-color:rgba(255,255,255,.4)}
+      footer.site .tel:hover{color:#FFB066}
+
+      /* back to top */
+      #toTop{position:fixed;right:22px;bottom:22px;z-index:90;width:52px;height:52px;border-radius:50%;border:none;background:var(--grad);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(237,100,16,.4);opacity:1;pointer-events:auto;transition:all .3s ease}
+      #toTop.show{opacity:1;pointer-events:auto;transform:none}
+      #toTop:hover{transform:translateY(-3px)}
+
+      /* ===== Focus pass: orange-led headings + smoother switching ===== */
+      .sec-head h2{position:relative;padding-bottom:16px}
+      .sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:2px;background:var(--grad)}
+      .sec-head.center h2::after{left:50%;transform:translateX(-50%)}
+      .page.active{animation:pagein .5s cubic-bezier(.22,.8,.3,1)}
+      @keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .work-card,.svc-card,.point,.flow-item{will-change:transform}
+      details.faq .a{animation:faqin .35s ease}
+      @keyframes faqin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+      @media (max-width:640px){
+        .hero-card-in{padding:32px 24px 28px;border-radius:16px}
+        .hero-stats{gap:14px}
+        .hero-stat{flex:1 1 100px}
+        .hero-stat .num{font-size:27px}
+        .marquee{margin-top:44px}
+        .points{grid-template-columns:1fr}
+        .cta-band{padding:38px 26px}
+        .philosophy{padding:40px 24px}
+        form.contact{padding:30px 22px}
+        details.faq .a{padding-left:20px}
+        #toTop{right:16px;bottom:16px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .hero-photo img,.marquee-track{animation:none}
+        .reveal{opacity:1;transform:none;transition:none}
+        .btn,.point,.svc-card,.work-card,.flow-item{transition:none}
+      }
+    </style>
   </head>
   <body>
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <button id="toTop" aria-label="ページの先頭へ戻る" title="先頭へ戻る">↑</button>
     <!-- ================= Header (common) ================= -->
     <header class="site">
       <div class="wrap header-in">
@@ -426,6 +653,7 @@
           </ul>
         </nav>
         <div class="header-cta">
+          <div class="header-tel"><span class="num" style="font-size:13.5px">受付 9:00〜18:00</span><small>日曜・祝日除く</small></div>
           <a class="btn small" href="#/contact" data-nav="contact">お問い合わせ</a>
           <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileNav">
             <span></span><span></span><span></span>
@@ -461,7 +689,18 @@
                 <a class="btn" href="#/contact" data-nav="contact">無料で相談する</a>
                 <a class="btn ghost" href="#/works" data-nav="works">施工事例を見る</a>
               </div>
+              <div class="hero-stats" aria-label="正辻工務店の数字">
+                <div class="hero-stat"><span class="num"><span data-count="8">8</span><small>件</small></span><span class="lbl">掲載中の施工事例</span></div>
+                <div class="hero-stat"><span class="num"><span data-count="6">6</span><small>ステップ</small></span><span class="lbl">家づくりの流れ</span></div>
+                <div class="hero-stat"><span class="num"><span data-count="0">0</span><small>円</small></span><span class="lbl">相談・見積もり</span></div>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track" id="marqueeTrack">
+            <span>住宅リフォーム <i>●</i></span><span>店舗・施設施工 <i>●</i></span><span>新築のご相談 <i>●</i></span><span>水回り・内装・外壁 <i>●</i></span><span>小さな修理も歓迎 <i>●</i></span><span>相談・見積もり無料 <i>●</i></span><span>神戸市西区・地域密着 <i>●</i></span>
           </div>
         </div>
 
@@ -547,7 +786,7 @@
               <div class="flow-item">
                 <span class="step-no">1</span>
                 <h3>ご相談・現地確認</h3>
-                <p>フォームからお気軽にご相談ください。現地へ伺い、住まいの状態とご要望を確認します。</p>
+                <p>お電話やフォームからお気軽にご相談ください。現地へ伺い、住まいの状態とご要望を確認します。</p>
               </div>
               <div class="flow-item">
                 <span class="step-no">2</span>
@@ -610,6 +849,7 @@
                 <p>相談・現地確認・お見積もりは無料です。小さな修理のご相談も歓迎します。</p>
               </div>
               <div>
+                <p style="margin-bottom:14px">受付 9:00〜18:00（日曜・祝日除く）</p>
                 <a class="btn" href="#/contact" data-nav="contact">フォームで相談する</a>
               </div>
             </div>
@@ -668,6 +908,8 @@
             <table class="spec">
               <tr><th>会社名</th><td>正辻工務店</td></tr>
               <tr><th>代表者</th><td>正辻 勉</td></tr>
+              <tr><th>所在地</th><td>兵庫県神戸市西区</td></tr>
+              
               <tr><th>事業内容</th><td>住宅リフォーム／店舗・施設の施工／新築・リフォームのご相談対応</td></tr>
               <tr><th>対応エリア</th><td>神戸市西区を中心に、神戸市内および近隣エリア（明石市・三木市など）。エリア外の場合もまずはご相談ください。</td></tr>
             </table>
@@ -683,9 +925,10 @@
             <div class="cta-band">
               <div class="txt">
                 <h2>会社のこと、工事のこと、何でも聞いてください</h2>
-                <p>見学やご相談のご予約も、フォームで受け付けています。</p>
+                <p>見学やご相談のご予約も、お電話・フォームで受け付けています。</p>
               </div>
               <div>
+                <p style="margin-bottom:14px">受付 9:00〜18:00（日曜・祝日除く）</p>
                 <a class="btn" href="#/contact" data-nav="contact">フォームで相談する</a>
               </div>
             </div>
@@ -757,6 +1000,7 @@
                 <p>現地を確認したうえで、最適な方法をご提案します。まずはお気軽にご相談ください。</p>
               </div>
               <div>
+                <p style="margin-bottom:14px">受付 9:00〜18:00（日曜・祝日除く）</p>
                 <a class="btn" href="#/contact" data-nav="contact">フォームで相談する</a>
               </div>
             </div>
@@ -780,7 +1024,8 @@
               <button class="filter-btn" data-filter="home" aria-pressed="false">住宅リフォーム</button>
               <button class="filter-btn" data-filter="shop" aria-pressed="false">店舗・施設施工</button>
             </div>
-            <div class="work-grid" id="worksGrid"></div>
+            <p class="filter-count" id="filterCount" aria-live="polite"></p>
+            <div class="work-grid" id="worksGrid" style="position:relative"></div>
             <p class="note" style="margin-top:22px">※ 掲載の写真はイメージです。費用は工事内容・面積・仕様により変わりますので、目安としてご覧ください。</p>
           </div>
         </section>
@@ -812,6 +1057,7 @@
                 <p>「うちもこんなふうにできる？」というご相談からで大丈夫です。</p>
               </div>
               <div>
+                <p style="margin-bottom:14px">受付 9:00〜18:00（日曜・祝日除く）</p>
                 <a class="btn" href="#/contact" data-nav="contact">フォームで相談する</a>
               </div>
             </div>
@@ -871,6 +1117,7 @@
                 <p>相談・現地確認・お見積もりは無料です。しつこい営業はいたしません。</p>
               </div>
               <div>
+                <p style="margin-bottom:14px">受付 9:00〜18:00（日曜・祝日除く）</p>
                 <a class="btn" href="#/contact" data-nav="contact">フォームで相談する</a>
               </div>
             </div>
@@ -926,9 +1173,10 @@
             <div class="cta-band" style="margin-top:40px">
               <div class="txt">
                 <h2>解決しない疑問は、直接お尋ねください</h2>
-                <p>フォームから、丁寧にお答えします。</p>
+                <p>お電話でもフォームでも、丁寧にお答えします。</p>
               </div>
               <div>
+                <p style="margin-bottom:14px">受付 9:00〜18:00（日曜・祝日除く）</p>
                 <a class="btn" href="#/contact" data-nav="contact">フォームで相談する</a>
               </div>
             </div>
@@ -1038,9 +1286,11 @@
               </div>
 
               <aside class="side-card">
-                <h3>お問い合わせ</h3>
-                <p>フォームからお気軽にご相談ください。</p>
+                <h3>お問い合わせについて</h3>
+                <p>受付時間 9:00〜18:00（日曜・祝日除く）<br />フォームにご記入いただいた内容を確認し、ご希望の連絡方法でご連絡いたします。</p>
                 <dl>
+                  <dt>所在地</dt>
+                  <dd>兵庫県神戸市西区</dd>
                   <dt>対応エリア</dt>
                   <dd>神戸市西区を中心に、神戸市内・近隣エリア</dd>
                   <dt>事業内容</dt>
@@ -1065,6 +1315,8 @@
                 <span class="logo-sub">MASATUJI KOMUTEN</span>
               </span>
             </a>
+            <p>兵庫県神戸市西区</p>
+            <p style="margin-top:10px">受付 9:00〜18:00（日曜・祝日除く）</p>
           </div>
           <div>
             <h4>メニュー</h4>
@@ -1230,16 +1482,25 @@
       });
       window.addEventListener("hashchange", route);
 
-      /* ---------- Works filter ---------- */
+      /* ---------- Works filter (animated + count) ---------- */
+      var filterCount = document.getElementById("filterCount");
+      function updateFilterCount(n, label) {
+        if (filterCount) filterCount.innerHTML = "「" + label + "」の事例 <strong>" + n + "件</strong> を表示中";
+      }
+      updateFilterCount(WORKS.length, "すべて");
       document.querySelectorAll(".filter-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll(".filter-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
           btn.setAttribute("aria-pressed", "true");
           var f = btn.getAttribute("data-filter");
+          var shown = 0;
           worksGrid.querySelectorAll(".work-card").forEach(function (card) {
             var w = WORKS.filter(function (x) { return x.id === parseInt(card.getAttribute("data-work"), 10); })[0];
-            card.style.display = (f === "all" || w.cat === f) ? "" : "none";
+            var match = (f === "all" || w.cat === f);
+            card.classList.toggle("hide", !match);
+            if (match) shown++;
           });
+          updateFilterCount(shown, btn.textContent.trim());
         });
       });
 
@@ -1284,6 +1545,75 @@
         thanks.hidden = false;
         thanks.scrollIntoView({ behavior: "smooth", block: "center" });
       });
+
+      /* ---------- Scroll FX: progress / header / to-top ---------- */
+      var progressBar = document.getElementById("scrollProgress");
+      var siteHeader = document.querySelector("header.site");
+      var toTop = document.getElementById("toTop");
+      function onScroll() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+        siteHeader.classList.toggle("scrolled", window.scrollY > 10);
+        toTop.classList.toggle("show", window.scrollY > 600);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      /* ---------- Reveal on scroll ---------- */
+      var revealTargets = document.querySelectorAll(".sec-head, .point, .svc-card, .svc-detail, .work-card, .flow-item, .news-item, .cta-band, .philosophy, .faq, form.contact, .side-card, table.spec");
+      revealTargets.forEach(function (el, i) {
+        el.classList.add("reveal");
+        el.classList.add("d" + (i % 3 + 1));
+      });
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12 });
+        revealTargets.forEach(function (el) { io.observe(el); });
+      } else {
+        revealTargets.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      /* ---------- Animated counters (hero stats) ---------- */
+      function animateCount(el) {
+        if (el.dataset.counted) return; el.dataset.counted = "1";
+        var target = parseInt(el.getAttribute("data-count"), 10);
+        if (isNaN(target)) return;
+        if (target === 0) { el.textContent = "0"; return; }
+        var start = null, dur = 1100;
+        function tick(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      var counters = document.querySelectorAll("[data-count]");
+      if ("IntersectionObserver" in window) {
+        var cio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); }
+          });
+        }, { threshold: 0.4 });
+        counters.forEach(function (el) { cio.observe(el); });
+      } else {
+        counters.forEach(animateCount);
+      }
+
+      /* Fallback: never leave content hidden or counters stale */
+      setTimeout(function () {
+        revealTargets.forEach(function (el) { el.classList.add("in"); });
+        counters.forEach(animateCount);
+      }, 1600);
+
+      /* ---------- Marquee: duplicate track for seamless loop ---------- */
+      var mt = document.getElementById("marqueeTrack");
+      if (mt) mt.innerHTML += mt.innerHTML;
 
       route();
     </script>
