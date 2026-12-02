@@ -107,11 +107,22 @@
       .btn.ghost:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       .btn .arr{font-weight:400;transition:transform .25s ease}
       .btn:hover .arr{transform:translateX(4px)}
-      .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:2px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-      .menu-btn span{display:block;width:20px;height:2px;flex:none;background:var(--ink);transition:transform .25s ease,opacity .25s ease}
-      .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+      .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:2px;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5.5px}
+      /* Hamburger bars: ONE shared rule for all three spans — same
+         width (20px), same thickness (2.5px), no per-bar overrides,
+         and transform:none in the closed state (the X transforms
+         exist only under .open, with transform-origin centered).
+         The pitch (2.5px thickness + 5.5px gap) is exactly 8px:
+         the old 7px pitch put each bar on a different sub-pixel
+         phase at common display scalings (125% etc.), so the top
+         bar rasterized 3 device px thick while the other two
+         rendered 2 device px. An 8px pitch lands every bar on the
+         same pixel phase at 100/125/150/200/300% scaling, so all
+         three rasterize identically — at the top bar's weight. */
+      .menu-btn span{display:block;width:20px;height:2.5px;flex:none;background:var(--ink);transform:none;transform-origin:50% 50%;transition:transform .25s ease,opacity .25s ease}
+      .menu-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
       .menu-btn.open span:nth-child(2){opacity:0}
-      .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+      .menu-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
       .mobile-nav{display:none;border-top:1px solid var(--line-soft);background:var(--bg)}
       .mobile-nav.open{display:block}
       .mobile-nav a{display:block;padding:14px 20px;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line-soft)}
@@ -816,6 +827,10 @@
         .wd-pair{grid-template-columns:1fr}
         .wd-nav{justify-content:center;text-align:center}
         .footer-grid{grid-template-columns:1fr;gap:36px;padding:52px 0 40px}
+        /* Phone only: hide the footer intro text (kept on PC / wide
+           widths). display:none removes its top margin too, so the
+           logo sits directly above the menu with no leftover gap. */
+        .footer-intro{display:none}
         .work-note{margin-top:36px}
         .form-2col,.ba-grid{grid-template-columns:1fr}
         .cta-block{padding:60px 0 68px}
