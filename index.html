@@ -34,19 +34,20 @@
            + small hero parallax, ghost type drift, detail meta draw
          ============================================================ */
       :root{
-        --accent:#FF7A1A;
-        --accent-bright:#FF8A1E;
-        --accent-deep:#C25200; /* orange dark enough for white text / small text */
+        --accent:#FF6A00;
+        --accent-bright:#FF8500;
+        --accent-deep:#E05A00; /* vivid deep orange, readable on cream/white */
+        --accent-ink:#C24E00; /* darkest orange for tiny text on light bg */
         --bg:#FFFBF4;
-        --cream:#FFF3E2;
-        --warm:#FFE8CF;
+        --cream:#FFEDD8;
+        --warm:#FFD9A6;
         --ink:#251708;
         --ink-2:#4A3823;
         --body:#3A2A18;
         --dark:#1B1108;
         --dark-2:#2A1B0E;
-        --line:#E9D3B4;
-        --line-soft:#F4E4CC;
+        --line:#EFB87A;
+        --line-soft:#F7D6A8;
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -371,28 +372,44 @@
       .works-more .more-link::after{transform:scaleX(0)}
       .works-more .more-link:hover::after,.works-more .more-link:focus-visible::after{transform:scaleX(1)}
       @media (max-width:1020px){
-        .slider-track{gap:32px}
-        .slider-track .work-card{flex-basis:calc((100% - 32px)/2)}
-        .slider-arrow{top:calc(((100cqw - 32px)/2*2/3)/2)}
-        .slider-arrow.prev{left:-18px}
-        .slider-arrow.next{right:-18px}
+        /* Tablet & phone: NO arrow buttons. The slider becomes a
+           native horizontal scroll with snap: swipe / scroll to move,
+           and each card settles exactly in place (mandatory snap +
+           snap-stop always), never half-way. Cards are 85% of the
+           viewport width and snap to the centre, so the previous and
+           next photos peek in from both sides — it is obvious that
+           more photos remain. The first / last cards get a 7.5%
+           side margin ((100% - 85%) / 2) so they centre too. */
+        .slider-viewport{
+          overflow-x:auto;overflow-y:hidden;
+          scroll-snap-type:x mandatory;
+          scrollbar-width:none;-ms-overflow-style:none;
+          -webkit-overflow-scrolling:touch;
+          touch-action:pan-x pan-y;
+          overscroll-behavior-x:contain;
+        }
+        .slider-viewport::-webkit-scrollbar{display:none}
+        .slider-track{gap:14px;transform:none!important;transition:none;padding-top:2px;padding-bottom:8px}
+        .slider-track .work-card{flex:0 0 85%;scroll-snap-align:center;scroll-snap-stop:always}
+        .slider-track .work-card:first-child{margin-left:7.5%}
+        .slider-track .work-card:last-child{margin-right:7.5%}
+        .slider-arrow.prev,.slider-arrow.next{display:none}
+        .slider-mini-nav{display:none!important}
       }
       @media (max-width:640px){
-        /* Phone: stack the heading above the counter / arrows so
-           neither is squeezed, then show exactly ONE card at full
-           width — no peek of the next photo, no cut-off titles.
-           The next card sits completely outside the viewport until
-           the reader taps an arrow or swipes. */
+        /* Phone: stack the heading above the counter so neither is
+           squeezed. No arrow buttons at this width either — the
+           85%-wide snap scroll from the 1020px block applies, with
+           the neighbouring photos peeking in on both sides.
+           Titles and the data line stay fully readable (unclamped). */
         .works-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin-bottom:28px}
         .works-top .sec-head{width:100%}
-        .slider-meta{width:100%;justify-content:space-between;gap:12px;padding-bottom:0}
+        .slider-meta{width:100%;justify-content:flex-start;gap:12px;padding-bottom:0}
         .slider-counter{font-size:18px}
         .slider-counter .cur{font-size:24px}
-        .slider-mini-nav{display:flex;gap:10px;flex-shrink:0}
-        .slider-arrow.mini{width:48px;height:48px;min-width:48px;min-height:48px;border-width:1.5px}
-        .slider-arrow.mini svg{width:18px;height:18px}
-        .slider-track{gap:20px}
-        .slider-track .work-card{flex-basis:100%}
+        .slider-mini-nav{display:none!important}
+        .slider-track{gap:14px}
+        .slider-track .work-card{flex-basis:85%}
         .slider-card .work-body h3{
           font-size:17px;line-height:1.65;min-height:0;
           display:block;-webkit-line-clamp:unset;-webkit-box-orient:unset;overflow:visible;
@@ -775,6 +792,111 @@
       @media (prefers-reduced-motion: reduce){
         html.js .history-list .history-item{opacity:1;transform:none}
       }
+
+      /* ---------- Orange boost: more vivid + more places (all pages, PC + phone) ----------
+         Ground stays cream, text stays dark brown. No orange slabs.
+         Orange now also lives on: section numbers, English sub-labels,
+         item separators, table top rules, TOC numbers, FAQ markers,
+         form borders, footer headings/rules, and vivid gradient buttons. */
+      ::selection{background:var(--accent);color:#fff}
+      .ghost{-webkit-text-stroke:1.8px rgba(255,106,0,.48)}
+      .v-label{color:var(--accent)}
+      .v-label::after{width:2px;height:64px;background:var(--accent)}
+      .sec-head .en,.page-hero .en,.svc-detail .en{color:var(--accent)}
+      .sec-head h2{position:relative}
+      header.site{border-bottom:2px solid var(--accent)}
+      nav.main a:hover{color:var(--accent-deep)}
+      nav.main a[aria-current="page"]{color:var(--accent-ink)}
+      .mobile-nav a[aria-current="page"]{color:var(--accent)}
+      .menu-btn{border-color:var(--accent);border-width:1.5px}
+      .menu-btn span{background:var(--accent-ink)}
+      /* Buttons: vivid orange gradient, clearly brighter than before */
+      .btn,.cta-btn{
+        background:linear-gradient(120deg,#FF6A00 0%,#FF8500 100%);
+        border-color:#FF6A00;color:#fff;
+        box-shadow:0 6px 18px rgba(255,106,0,.28);
+      }
+      .btn:hover,.cta-btn:hover{background:linear-gradient(120deg,#E05A00 0%,#FF6A00 100%);border-color:#E05A00}
+      .btn.ghost{background:#FFF3E4;color:var(--accent-ink);border:1.5px solid var(--accent)}
+      .btn.ghost:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+      .hero-en{color:#FF9E2E}
+      .hero-media::after{
+        background:linear-gradient(0deg,rgba(22,12,4,.66) 0%,rgba(22,12,4,.16) 34%,rgba(22,12,4,0) 55%),
+                   linear-gradient(100deg,rgba(255,106,0,.34) 0%,rgba(255,106,0,0) 48%);
+      }
+      .hero-scroll{color:#FFB35C}
+      .hero-scroll::after{background:linear-gradient(180deg,var(--accent),transparent);width:2px}
+      .kod-full .tag,.kod-split .tag,.kod-quote .tag{color:var(--accent)}
+      .kod-split .tag,.kod-quote .tag{color:var(--accent-deep)}
+      .kod-quote blockquote .o,.philosophy-quote .big .o,.dark-quote .o{color:var(--accent)}
+      .dark-quote .o{color:var(--accent-bright)}
+      .dark-sign img{border:3px solid var(--accent)}
+      /* Services / Flow numbers + English labels turn orange */
+      .svc-num{color:var(--accent)}
+      .svc-en{color:var(--accent-deep)}
+      .svc-name{color:var(--accent-ink)}
+      .svc-items .sep{color:var(--accent);font-weight:900}
+      .flow-num{color:var(--accent)}
+      .flow-en{color:var(--accent-deep)}
+      .flow-toc .tn{color:var(--accent)}
+      .flow-toc a:hover .tn{color:var(--accent)}
+      .flow-overview{border:1.5px solid var(--accent);background:#FFE8CC}
+      .flow-overview .ov-label{color:var(--accent-deep)}
+      .flow-tag{border:1.5px solid var(--accent);background:#FFE8CC;color:var(--accent-ink)}
+      .flow-bullets li::before{background:var(--accent);width:8px;height:8px}
+      .flow-do-label{color:var(--accent-deep)}
+      .flow-do-label::after{background:var(--line)}
+      .flow-cust{background:#FFE8CC;border-color:var(--line)}
+      .flow-cust .clabel{color:var(--accent-ink)}
+      .flow-period .plabel{color:var(--accent-deep)}
+      /* Works: tabs, counts, categories, tags */
+      .works-tabs{border-bottom:2px solid var(--line)}
+      .tab-btn[aria-pressed="true"]{color:var(--accent);border-bottom:3px solid var(--accent);background:#FFF0DE}
+      .tab-count strong{color:var(--accent)}
+      .work-cat{color:var(--accent)}
+      .tag{color:var(--accent-ink)}
+      .tag::before{color:var(--accent)}
+      .slider-counter .cur{color:var(--accent)}
+      .new-tag{background:var(--accent)}
+      /* News */
+      .news-list{border-top:2px solid var(--accent)}
+      .news-cat{color:#fff;background:var(--accent);padding:2px 10px}
+      .news-date{color:var(--accent-ink)}
+      /* CTA panel: orange frame accent, not a slab */
+      .cta-panel{border:2px solid var(--accent);border-top:6px solid var(--accent);background:#FFF1DF}
+      .cta-eyebrow{color:var(--accent-deep)}
+      .cta-eyebrow::before{background:var(--accent);height:3px;width:36px}
+      .cta-topics .sep{color:var(--accent)}
+      /* Tables / history */
+      table.spec{border-top:3px solid var(--accent)}
+      .history-list{border-top:3px solid var(--accent)}
+      .history-year{color:var(--accent)}
+      .profile-note{border:1.5px solid var(--accent);background:#FFF0DE}
+      .profile-note strong{color:var(--accent-ink)}
+      /* FAQ */
+      details.faq summary .q{color:var(--accent)}
+      details.faq summary .chev{color:var(--accent);font-weight:700}
+      details.faq summary:hover{color:var(--accent-deep)}
+      /* Contact form */
+      .req{color:var(--accent-ink);border:1.5px solid var(--accent);background:#FFE8CC}
+      .form-row input[type="text"],.form-row input[type="email"],.form-row input[type="tel"],
+      .form-row select,.form-row textarea{border:1.5px solid #F0A04B}
+      .radio-chip span{border:1.5px solid #F0A04B}
+      .radio-chip input:checked + span{background:linear-gradient(120deg,#FF6A00,#FF8500);border-color:#FF6A00}
+      .side-card dt{color:#FF9A2E}
+      .thanks{border-top:5px solid var(--accent)}
+      .wd-cat{color:var(--accent)}
+      #wdTags{color:var(--accent-ink)}
+      .wd-nav button:hover,.wd-nav a:hover{color:var(--accent)}
+      .back-link:hover{color:var(--accent)}
+      .menu-list{border-top:2px solid var(--line)}
+      .menu-list li{border-bottom-color:var(--line-soft)}
+      /* Footer: headings get orange underline, links hover vivid */
+      .footer-col h4{color:var(--accent-bright);border-bottom:2px solid var(--accent);padding-bottom:8px;display:inline-block}
+      .footer-col a:hover{color:#FF9A2E}
+      .copyright{border-top:1px solid rgba(255,133,0,.45)}
+      .more-link::after,.svc-link::after{background:var(--accent);height:3px}
+      .more-link:hover,.svc-link:hover{color:var(--accent-deep)}
 
       /* ---------- Responsive ---------- */
       @media (max-width:1020px){
@@ -1953,7 +2075,9 @@
       var worksGrid = document.getElementById("worksGrid");
       worksGrid.innerHTML = WORKS.map(function (w) { return workCard(w, true); }).join("");
 
-      /* ---------- Home works slider: 1-by-1, looping, no autoplay ----------
+      /* ---------- Home works slider: no autoplay ----------
+         PC: transform slider, 3-up, arrow buttons, looping.
+         Tablet / phone (<=1020px): native scroll-snap, no arrows.
          Same data and data-line format as the works page; only the
          presentation differs (centered info, NEW tag on the newest two). */
       function sliderCard(w, isNew) {
@@ -1974,20 +2098,57 @@
       var sliderCur = document.getElementById("sliderCur");
       sliderTrack.innerHTML = WORKS.map(function (w, i) { return sliderCard(w, i < 2); }).join("");
       var sliderIndex = 0;
-      function sliderVisible() {
-        return window.innerWidth <= 640 ? 1 : (window.innerWidth <= 1020 ? 2 : 3);
-      }
+      /* Two modes: PC (>1020px) keeps the transform slider with arrow
+         buttons (3-up, looping). Tablet / phone (<=1020px) uses the
+         viewport's native horizontal scroll + CSS snap instead:
+         no arrows, the counter follows the scroll position. */
+      function isScrollMode() { return window.innerWidth <= 1020; }
+      function sliderVisible() { return 3; }
       function sliderMax() { return WORKS.length - sliderVisible(); }
+      function sliderStep() {
+        var first = sliderTrack.children[0];
+        if (!first) return 0;
+        var gap = parseFloat(window.getComputedStyle(sliderTrack).columnGap) || 0;
+        return first.getBoundingClientRect().width + gap;
+      }
+      function setSliderCounter(i) {
+        sliderCur.textContent = ("0" + (i + 1)).slice(-2);
+      }
       function sliderGo(i) {
+        if (isScrollMode()) {
+          /* clamp (no looping in scroll mode) and scroll the
+             viewport so card i snaps to the centre */
+          sliderIndex = Math.max(0, Math.min(WORKS.length - 1, i));
+          sliderTrack.style.transform = "";
+          var stepS = sliderStep();
+          if (stepS) {
+            sliderViewport.scrollTo({ left: sliderIndex * stepS, behavior: reduced ? "auto" : "smooth" });
+          }
+          setSliderCounter(sliderIndex);
+          return;
+        }
         var max = sliderMax();
         sliderIndex = i > max ? 0 : (i < 0 ? max : i);
-        var first = sliderTrack.children[0];
-        if (!first) return;
-        var gap = parseFloat(window.getComputedStyle(sliderTrack).columnGap) || 0;
-        var step = first.getBoundingClientRect().width + gap;
+        var step = sliderStep();
+        if (!step) return;
         sliderTrack.style.transform = "translateX(" + (-sliderIndex * step) + "px)";
-        sliderCur.textContent = ("0" + (sliderIndex + 1)).slice(-2);
+        setSliderCounter(sliderIndex);
       }
+      /* Scroll mode: keep the counter in sync with the actual scroll
+         position (also while the snap is settling). */
+      var sliderScrollRaf = null;
+      sliderViewport.addEventListener("scroll", function () {
+        if (!isScrollMode()) return;
+        if (sliderScrollRaf) return;
+        sliderScrollRaf = requestAnimationFrame(function () {
+          sliderScrollRaf = null;
+          var step = sliderStep();
+          if (!step) return;
+          var idx = Math.round(sliderViewport.scrollLeft / step);
+          sliderIndex = Math.max(0, Math.min(WORKS.length - 1, idx));
+          setSliderCounter(sliderIndex);
+        });
+      }, { passive: true });
       function sliderNextFn() { sliderGo(sliderIndex + 1); }
       function sliderPrevFn() { sliderGo(sliderIndex - 1); }
       ["sliderPrev", "sliderPrevM"].forEach(function (id) {
@@ -2000,10 +2161,18 @@
         if (e.key === "ArrowRight") { e.preventDefault(); sliderNextFn(); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); sliderPrevFn(); }
       });
-      /* swipe: follow the drag a little, then step on release;
-         a real drag must not open the work detail on release */
-      var dragX = null, dragMoved = false;
+      /* PC mode swipe: step on release; a real drag must not open
+         the work detail on release. In scroll mode the browser's
+         native touch scroll does the moving (and touch scrolls do
+         not fire a click); we only record the scroll offset so a
+         mouse drag that actually scrolled cannot open a detail. */
+      var dragX = null, dragMoved = false, scrollStartLeft = 0;
       sliderViewport.addEventListener("pointerdown", function (e) {
+        if (isScrollMode()) {
+          dragX = null; dragMoved = false;
+          scrollStartLeft = sliderViewport.scrollLeft;
+          return;
+        }
         dragX = e.clientX; dragMoved = false;
       });
       sliderViewport.addEventListener("pointermove", function (e) {
@@ -2011,6 +2180,13 @@
         if (Math.abs(e.clientX - dragX) > 8) dragMoved = true;
       });
       sliderViewport.addEventListener("pointerup", function (e) {
+        if (isScrollMode()) {
+          if (Math.abs(sliderViewport.scrollLeft - scrollStartLeft) > 8) {
+            dragMoved = true;
+            setTimeout(function () { dragMoved = false; }, 400);
+          }
+          return;
+        }
         if (dragX === null) return;
         var dx = e.clientX - dragX;
         dragX = null;
@@ -2020,7 +2196,37 @@
       sliderViewport.addEventListener("click", function (e) {
         if (dragMoved) { e.stopPropagation(); e.preventDefault(); dragMoved = false; }
       }, true);
-      window.addEventListener("resize", function () { sliderGo(sliderIndex); });
+      var lastScrollMode = isScrollMode();
+      window.addEventListener("resize", function () {
+        var mode = isScrollMode();
+        if (mode !== lastScrollMode) {
+          lastScrollMode = mode;
+          if (mode) {
+            /* entering scroll mode: drop the transform, restore the
+               current card as the centred one */
+            sliderTrack.style.transform = "";
+            sliderIndex = Math.min(sliderIndex, WORKS.length - 1);
+            requestAnimationFrame(function () {
+              var step = sliderStep();
+              if (step) sliderViewport.scrollTo({ left: sliderIndex * step, behavior: "auto" });
+              setSliderCounter(sliderIndex);
+            });
+          } else {
+            /* back to PC: clear the scroll offset, re-apply transform */
+            sliderViewport.scrollLeft = 0;
+            sliderGo(Math.min(sliderIndex, sliderMax()));
+          }
+          return;
+        }
+        if (mode) {
+          /* same mode, width changed: keep the current card centred */
+          var stepR = sliderStep();
+          if (stepR) sliderViewport.scrollTo({ left: sliderIndex * stepR, behavior: "auto" });
+          setSliderCounter(sliderIndex);
+        } else {
+          sliderGo(sliderIndex);
+        }
+      });
       sliderGo(0);
 
       /* ---------- Services (home): quiet fade-in only ----------
