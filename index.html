@@ -108,7 +108,10 @@
       .btn .arr{font-weight:400;transition:transform .25s ease}
       .btn:hover .arr{transform:translateX(4px)}
       .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:2px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-      .menu-btn span{display:block;width:20px;height:2px;background:var(--ink)}
+      .menu-btn span{display:block;width:20px;height:2px;flex:none;background:var(--ink);transition:transform .25s ease,opacity .25s ease}
+      .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+      .menu-btn.open span:nth-child(2){opacity:0}
+      .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       .mobile-nav{display:none;border-top:1px solid var(--line-soft);background:var(--bg)}
       .mobile-nav.open{display:block}
       .mobile-nav a{display:block;padding:14px 20px;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line-soft)}
@@ -322,10 +325,11 @@
       .slider-counter .cur{color:var(--accent-deep);font-size:27px}
       .slider-mini-nav{display:none;gap:8px}
       .works-slider{position:relative;z-index:1;container-type:inline-size}
-      .slider-viewport{overflow:hidden}
+      .slider-viewport{overflow:hidden;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
       .slider-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
       .slider-track{display:flex;gap:40px;transition:transform .55s cubic-bezier(.65,0,.25,1);will-change:transform}
       .slider-track .work-card{flex:0 0 calc((100% - 80px)/3);width:auto}
+      .slider-track img{-webkit-user-drag:none;user-select:none}
       .slider-card{text-align:center}
       .slider-card .ph{position:relative}
       .new-tag{
@@ -363,13 +367,34 @@
         .slider-arrow.next{right:-18px}
       }
       @media (max-width:640px){
-        .works-top{margin-bottom:36px}
-        .slider-counter{font-size:17px}
-        .slider-counter .cur{font-size:22px}
-        .slider-mini-nav{display:flex}
-        .slider-track{gap:16px}
-        .slider-track .work-card{flex-basis:85%}
+        /* Phone: stack the heading above the counter / arrows so
+           neither is squeezed, then show exactly ONE card at full
+           width — no peek of the next photo, no cut-off titles.
+           The next card sits completely outside the viewport until
+           the reader taps an arrow or swipes. */
+        .works-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin-bottom:28px}
+        .works-top .sec-head{width:100%}
+        .slider-meta{width:100%;justify-content:space-between;gap:12px;padding-bottom:0}
+        .slider-counter{font-size:18px}
+        .slider-counter .cur{font-size:24px}
+        .slider-mini-nav{display:flex;gap:10px;flex-shrink:0}
+        .slider-arrow.mini{width:48px;height:48px;min-width:48px;min-height:48px;border-width:1.5px}
+        .slider-arrow.mini svg{width:18px;height:18px}
+        .slider-track{gap:20px}
+        .slider-track .work-card{flex-basis:100%}
+        .slider-card .work-body h3{
+          font-size:17px;line-height:1.65;min-height:0;
+          display:block;-webkit-line-clamp:unset;-webkit-box-orient:unset;overflow:visible;
+          overflow-wrap:break-word;word-break:normal;
+        }
+        .slider-body{padding-top:18px;width:100%}
+        .slider-meta-line{flex-wrap:wrap;row-gap:4px}
+        .slider-body .work-data{
+          font-size:13px;line-height:1.75;white-space:normal;overflow-wrap:break-word;
+          max-width:100%;
+        }
         .slider-arrow.prev,.slider-arrow.next{display:none}
+        .works-more{margin-top:36px}
         .works-more .more-link{font-size:17px}
       }
 
@@ -2040,7 +2065,10 @@
           }
         });
         document.getElementById("mobileNav").classList.remove("open");
-        document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+        var menuBtnEl = document.getElementById("menuBtn");
+        menuBtnEl.classList.remove("open");
+        menuBtnEl.setAttribute("aria-expanded", "false");
+        menuBtnEl.setAttribute("aria-label", "メニューを開く");
         window.scrollTo(0, 0);
         if (pendingAnchor) {
           var anchorEl = document.getElementById(pendingAnchor);
@@ -2207,7 +2235,9 @@
       menuBtn.addEventListener("click", function () {
         var nav = document.getElementById("mobileNav");
         var open = nav.classList.toggle("open");
+        menuBtn.classList.toggle("open", open);
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
       });
 
       /* ---------- Contact form (honest: preview only on this temporary site) ---------- */
