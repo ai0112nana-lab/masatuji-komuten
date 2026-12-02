@@ -108,7 +108,7 @@
       .btn.ghost:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       .btn .arr{font-weight:400;transition:transform .25s ease}
       .btn:hover .arr{transform:translateX(4px)}
-      .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:2px;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5.5px}
+      .menu-btn{display:none;margin-left:auto;background:transparent;border:none;border-radius:0;box-shadow:none;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5.5px}
       /* Hamburger bars: ONE shared rule for all three spans — same
          width (20px), same thickness (2.5px), no per-bar overrides,
          and transform:none in the closed state (the X transforms
@@ -559,7 +559,7 @@
       /* ---------- Sub-page hero ---------- */
       .page-hero{padding:96px 0 84px;border-bottom:1px solid var(--line-soft);position:relative;overflow:hidden;background:var(--cream)}
       .page-hero .en{color:var(--accent-deep);font-weight:700;letter-spacing:.32em;font-size:11px;text-transform:uppercase;display:block;position:relative;z-index:1}
-      .page-hero h1{font-family:"Shippori Mincho B1",serif;font-size:clamp(32px,4.4vw,46px);margin:18px 0 16px;line-height:1.4;color:var(--ink);letter-spacing:.04em;position:relative;z-index:1}
+      .page-hero h1{font-family:"Shippori Mincho B1",serif;font-size:clamp(32px,4.4vw,46px);margin:39px 0 16px;line-height:1.4;color:var(--ink);letter-spacing:.04em;position:relative;z-index:1}
       .page-hero p{margin:0;color:var(--ink-2);max-width:620px;font-size:15.5px;line-height:1.9;position:relative;z-index:1}
       .page-hero .ghost{top:8px}
 
@@ -732,12 +732,12 @@
       .radio-chip span{display:inline-flex;align-items:center;border:1px solid #DFC09A;border-radius:2px;padding:9px 22px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;background:#fff;color:var(--ink-2)}
       .radio-chip input:checked + span{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       .radio-chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
-      .side-card{background:var(--dark);color:#EDE4D6;padding:36px 32px}
-      .side-card h3{margin:0 0 16px;font-size:18px;font-family:"Shippori Mincho B1",serif;color:#fff}
-      .side-card p{margin:0 0 12px;color:#D8C9B4;font-size:14px;line-height:1.85}
+      .side-card{background:#FFF1DE;border:1px solid var(--line-soft);color:var(--body);padding:36px 32px}
+      .side-card h3{margin:0 0 16px;font-size:18px;font-family:"Shippori Mincho B1",serif;color:var(--ink)}
+      .side-card p{margin:0 0 12px;color:var(--ink-2);font-size:14px;line-height:1.85}
       .side-card dl{margin:0}
-      .side-card dt{font-weight:700;font-size:11.5px;margin-top:20px;color:#FF9E4A;letter-spacing:.14em}
-      .side-card dd{margin:5px 0 0;color:#EDE4D6;font-size:14px;line-height:1.75}
+      .side-card dt{font-weight:700;font-size:11.5px;margin-top:20px;color:var(--accent-deep);letter-spacing:.14em}
+      .side-card dd{margin:5px 0 0;color:var(--body);font-size:14px;line-height:1.75}
       .thanks{border:1px solid var(--line);border-top:3px solid var(--accent);padding:52px 40px;text-align:center;background:#fff}
       .thanks .mark{width:64px;height:64px;border-radius:50%;border:1px solid var(--ink);color:var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:26px}
       .thanks h2{font-family:"Shippori Mincho B1",serif;margin:0 0 14px;font-size:24px;color:var(--ink);line-height:1.5}
@@ -797,7 +797,7 @@
          Ground stays cream, text stays dark brown. No orange slabs.
          Orange now also lives on: section numbers, English sub-labels,
          item separators, table top rules, TOC numbers, FAQ markers,
-         form borders, footer headings/rules, and vivid gradient buttons. */
+         form borders, footer headings/rules, and vivid solid-orange buttons. */
       ::selection{background:var(--accent);color:#fff}
       .ghost{-webkit-text-stroke:1.8px rgba(255,106,0,.48)}
       .v-label{color:var(--accent)}
@@ -808,15 +808,15 @@
       nav.main a:hover{color:var(--accent-deep)}
       nav.main a[aria-current="page"]{color:var(--accent-ink)}
       .mobile-nav a[aria-current="page"]{color:var(--accent)}
-      .menu-btn{border-color:var(--accent);border-width:1.5px}
+      .menu-btn{border:none;background:transparent;box-shadow:none}
       .menu-btn span{background:var(--accent-ink)}
-      /* Buttons: vivid orange gradient, clearly brighter than before */
+      /* Buttons: vivid solid orange (#FF6A00), no gradient, no shadow */
       .btn,.cta-btn{
-        background:linear-gradient(120deg,#FF6A00 0%,#FF8500 100%);
+        background:#FF6A00;
         border-color:#FF6A00;color:#fff;
-        box-shadow:0 6px 18px rgba(255,106,0,.28);
+        box-shadow:none;
       }
-      .btn:hover,.cta-btn:hover{background:linear-gradient(120deg,#E05A00 0%,#FF6A00 100%);border-color:#E05A00}
+      .btn:hover,.cta-btn:hover{background:#E05A00;border-color:#E05A00}
       .btn.ghost{background:#FFF3E4;color:var(--accent-ink);border:1.5px solid var(--accent)}
       .btn.ghost:hover{background:var(--accent);border-color:var(--accent);color:#fff}
       .hero-en{color:#FF9E2E}
@@ -882,8 +882,8 @@
       .form-row input[type="text"],.form-row input[type="email"],.form-row input[type="tel"],
       .form-row select,.form-row textarea{border:1.5px solid #F0A04B}
       .radio-chip span{border:1.5px solid #F0A04B}
-      .radio-chip input:checked + span{background:linear-gradient(120deg,#FF6A00,#FF8500);border-color:#FF6A00}
-      .side-card dt{color:#FF9A2E}
+      .radio-chip input:checked + span{background:#FF6A00;border-color:#FF6A00}
+      .side-card dt{color:var(--accent-deep)}
       .thanks{border-top:5px solid var(--accent)}
       .wd-cat{color:var(--accent)}
       #wdTags{color:var(--accent-ink)}
@@ -1225,7 +1225,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">ABOUT</span>
           <div class="wrap">
-            <span class="en">About</span>
             <h1><span class="mask-line"><span>正辻工務店について</span></span></h1>
             <p>神戸市西区に根ざし、地域の暮らしを支えてきた工務店です。私たちの考え方と、会社の概要をご紹介します。</p>
           </div>
@@ -1309,7 +1308,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">PROFILE</span>
           <div class="wrap">
-            <span class="en">Company Profile</span>
             <h1><span class="mask-line"><span>会社概要</span></span></h1>
             <p>正辻工務店の会社情報と、これまでの歩み（沿革）をまとめたページです。</p>
           </div>
@@ -1397,7 +1395,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">SERVICES</span>
           <div class="wrap">
-            <span class="en">Services</span>
             <h1><span class="mask-line"><span>事業内容</span></span></h1>
             <p>住まいのリフォームから、お店・施設の施工、新築のご相談まで。地域の暮らしと商いを、確かな技術で支えます。</p>
           </div>
@@ -1477,7 +1474,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">WORKS</span>
           <div class="wrap">
-            <span class="en">Works</span>
             <h1><span class="mask-line"><span>施工事例</span></span></h1>
             <p>正辻工務店が手がけた住まいとお店の事例です。気になる事例を選ぶと、工事の内容や費用の目安をご覧いただけます。</p>
           </div>
@@ -1581,7 +1577,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">FLOW</span>
           <div class="wrap">
-            <span class="en">Flow</span>
             <h1><span class="mask-line"><span>ご相談から完成まで</span></span></h1>
             <p>初めての方でも迷わないよう、進み方を6つのステップでまとめました。</p>
           </div>
@@ -1751,7 +1746,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">FAQ</span>
           <div class="wrap">
-            <span class="en">FAQ</span>
             <h1><span class="mask-line"><span>よくある質問</span></span></h1>
             <p>お問い合わせの前に、よくいただくご質問をまとめました。ここにない内容も、お気軽にお尋ねください。</p>
           </div>
@@ -1815,7 +1809,6 @@
         <div class="page-hero">
           <span class="ghost" data-ghost aria-hidden="true">CONTACT</span>
           <div class="wrap">
-            <span class="en">Contact</span>
             <h1><span class="mask-line"><span>お問い合わせ</span></span></h1>
             <p>住まいのリフォーム、お店の施工、新築のご相談など、お気軽にお問い合わせください。相談・お見積もりは無料です。</p>
           </div>
