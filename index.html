@@ -455,7 +455,7 @@
            get a 6% side margin ((100% - 88%) / 2) so they centre too.
            Centre emphasis (size only): the script scales each card's
            PHOTO by its distance from the viewport centre — 1.0 at
-           the centre, ~0.92 one card away — so the centred photo
+           the centre, ~0.85 one card away — so the centred photo
            reads largest and the side photos smaller. The scale is
            anchored to the edge facing the centre, so a side photo's
            inner edge never pulls back from its layout position and
@@ -2184,6 +2184,65 @@
       var sliderCur = document.getElementById("sliderCur");
       sliderTrack.innerHTML = WORKS.map(function (w, i) { return sliderCard(w, i < 2); }).join("");
       var sliderIndex = 0;
+      /* Infinite loop (scroll mode only): the track gets one clone
+         at each end — a copy of 08 before 01 and a copy of 01 after
+         08 — so swiping past either end lands on the clone, which
+         looks identical to the real card. Once the scroll settles
+         on a clone, the viewport jumps silently to the real card's
+         position (same picture, same centre), so the loop never
+         stops and the jump is invisible. Physical positions are
+         0..N+1; sliderIndex always stores the REAL index (0..N-1)
+         and the counter only ever counts real cards. In PC mode
+         the clones are removed and the transform slider (which
+         already loops) runs on the plain 8 cards. */
+      var SLIDER_N = WORKS.length;
+      var sliderClonesBuilt = false;
+      var sliderTeleporting = false;
+      var sliderSettleTimer = null;
+      function sliderRealFromPhys(p) { return ((p - 1) % SLIDER_N + SLIDER_N) % SLIDER_N; }
+      function buildSliderClones() {
+        if (sliderClonesBuilt) return;
+        var first = sliderTrack.children[0];
+        var last = sliderTrack.children[sliderTrack.children.length - 1];
+        if (!first || !last) return;
+        var cloneLast = last.cloneNode(true);
+        cloneLast.setAttribute("data-clone", "last");
+        cloneLast.setAttribute("aria-hidden", "true");
+        cloneLast.tabIndex = -1;
+        var cloneFirst = first.cloneNode(true);
+        cloneFirst.setAttribute("data-clone", "first");
+        cloneFirst.setAttribute("aria-hidden", "true");
+        cloneFirst.tabIndex = -1;
+        sliderTrack.insertBefore(cloneLast, first);
+        sliderTrack.appendChild(cloneFirst);
+        sliderClonesBuilt = true;
+      }
+      function removeSliderClones() {
+        if (!sliderClonesBuilt) return;
+        var clones = sliderTrack.querySelectorAll("[data-clone]");
+        for (var i = 0; i < clones.length; i++) clones[i].remove();
+        sliderClonesBuilt = false;
+      }
+      function sliderTeleportIfOnClone() {
+        if (!isScrollMode() || sliderTeleporting || !sliderClonesBuilt) return;
+        var step = sliderStep();
+        if (!step) return;
+        var phys = Math.round(sliderViewport.scrollLeft / step);
+        var target = null;
+        if (phys === 0) target = SLIDER_N;
+        else if (phys === SLIDER_N + 1) target = 1;
+        if (target === null) return;
+        sliderTeleporting = true;
+        sliderViewport.style.scrollSnapType = "none";
+        sliderViewport.scrollTo({ left: target * step, behavior: "auto" });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            sliderViewport.style.scrollSnapType = "";
+            sliderTeleporting = false;
+            updateSliderPhotoScale();
+          });
+        });
+      }
       /* Two modes: PC (>1020px) keeps the transform slider with arrow
          buttons (3-up, looping). Tablet / phone (<=1020px) uses the
          viewport's native horizontal scroll + CSS snap instead:
@@ -2200,16 +2259,25 @@
       function setSliderCounter(i) {
         sliderCur.textContent = ("0" + (i + 1)).slice(-2);
       }
-      function sliderGo(i) {
+      function sliderGo(i, instant) {
         if (isScrollMode()) {
-          /* clamp (no looping in scroll mode) and scroll the
-             viewport so card i snaps to the centre */
-          sliderIndex = Math.max(0, Math.min(WORKS.length - 1, i));
+          /* looping: wrap the real index, and when stepping past
+             an end, travel via the clone at that end (the settle
+             handler then teleports to the real card, invisibly) */
+          var targetReal = ((i % SLIDER_N) + SLIDER_N) % SLIDER_N;
           sliderTrack.style.transform = "";
           var stepS = sliderStep();
-          if (stepS) {
-            sliderViewport.scrollTo({ left: sliderIndex * stepS, behavior: reduced ? "auto" : "smooth" });
+          if (stepS && sliderClonesBuilt) {
+            var curPhys = Math.round(sliderViewport.scrollLeft / stepS);
+            var targetPhys;
+            if (i < 0 && curPhys === 1) targetPhys = 0;
+            else if (i >= SLIDER_N && curPhys === SLIDER_N) targetPhys = SLIDER_N + 1;
+            else targetPhys = targetReal + 1;
+            sliderViewport.scrollTo({ left: targetPhys * stepS, behavior: (instant || reduced) ? "auto" : "smooth" });
+          } else if (stepS) {
+            sliderViewport.scrollTo({ left: targetReal * stepS, behavior: (instant || reduced) ? "auto" : "smooth" });
           }
+          sliderIndex = targetReal;
           setSliderCounter(sliderIndex);
           return;
         }
@@ -2222,7 +2290,7 @@
       }
       /* Scroll mode centre emphasis (SIZE ONLY): each card's photo
          is scaled by how close the card's centre is to the viewport
-         centre — 1.0 at the centre, easing to 0.92 one card-step
+         centre — 1.0 at the centre, easing to 0.85 one card-step
          away and holding there. Nothing else changes: no dimming,
          no greying, no opacity or colour shift. The transform sits
          on the photo box only, so card layout, snap positions and
@@ -2259,7 +2327,7 @@
           var cardCentre = r.left + r.width / 2;
           var dist = Math.abs(cardCentre - centre) / step;
           var t = Math.min(1, dist);
-          var s = 1 - 0.08 * t;
+          var s = 1 - 0.15 * t;
           ph.style.transformOrigin = cardCentre < centre - 1 ? "100% 50%" : (cardCentre > centre + 1 ? "0% 50%" : "50% 50%");
           ph.style.transform = "scale(" + s.toFixed(4) + ")";
         }
@@ -2276,9 +2344,14 @@
           updateSliderPhotoScale();
           var step = sliderStep();
           if (!step) return;
-          var idx = Math.round(sliderViewport.scrollLeft / step);
-          sliderIndex = Math.max(0, Math.min(WORKS.length - 1, idx));
+          var phys = Math.round(sliderViewport.scrollLeft / step);
+          phys = Math.max(0, Math.min(SLIDER_N + 1, phys));
+          sliderIndex = sliderClonesBuilt ? sliderRealFromPhys(phys) : Math.min(phys, SLIDER_N - 1);
           setSliderCounter(sliderIndex);
+          /* loop: once the scroll settles on a clone, jump
+             silently to the real card (identical picture) */
+          if (sliderSettleTimer) clearTimeout(sliderSettleTimer);
+          sliderSettleTimer = setTimeout(sliderTeleportIfOnClone, 130);
         });
       }, { passive: true });
       function sliderNextFn() { sliderGo(sliderIndex + 1); }
@@ -2334,18 +2407,22 @@
         if (mode !== lastScrollMode) {
           lastScrollMode = mode;
           if (mode) {
-            /* entering scroll mode: drop the transform, restore the
-               current card as the centred one */
+            /* entering scroll mode: drop the transform, build the
+               loop clones, restore the current card as the centred
+               one (physical position = real index + 1) */
             sliderTrack.style.transform = "";
             sliderIndex = Math.min(sliderIndex, WORKS.length - 1);
+            buildSliderClones();
             requestAnimationFrame(function () {
               var step = sliderStep();
-              if (step) sliderViewport.scrollTo({ left: sliderIndex * step, behavior: "auto" });
+              if (step) sliderViewport.scrollTo({ left: (sliderIndex + 1) * step, behavior: "auto" });
               setSliderCounter(sliderIndex);
               updateSliderPhotoScale();
             });
           } else {
-            /* back to PC: clear the scroll offset, re-apply transform */
+            /* back to PC: remove the clones, clear the scroll
+               offset, re-apply transform */
+            removeSliderClones();
             sliderViewport.scrollLeft = 0;
             sliderGo(Math.min(sliderIndex, sliderMax()));
             updateSliderPhotoScale();
@@ -2355,19 +2432,28 @@
         if (mode) {
           /* same mode, width changed: keep the current card centred */
           var stepR = sliderStep();
-          if (stepR) sliderViewport.scrollTo({ left: sliderIndex * stepR, behavior: "auto" });
+          if (stepR) sliderViewport.scrollTo({ left: (sliderClonesBuilt ? sliderIndex + 1 : sliderIndex) * stepR, behavior: "auto" });
           setSliderCounter(sliderIndex);
           updateSliderPhotoScale();
         } else {
           sliderGo(sliderIndex);
         }
       });
-      sliderGo(0);
+      if (isScrollMode()) buildSliderClones();
+      sliderGo(0, true);
       /* initial centre emphasis for the first centred card (scroll
          mode); images loading later do not change card geometry,
-         but re-run once after full load to be safe */
-      requestAnimationFrame(updateSliderPhotoScale);
-      window.addEventListener("load", updateSliderPhotoScale);
+         but re-run once after full load to be safe — and re-assert
+         the centred position instantly, since the loop clones
+         shift the first real card to physical position 1 */
+      requestAnimationFrame(function () {
+        if (isScrollMode()) sliderGo(sliderIndex, true);
+        updateSliderPhotoScale();
+      });
+      window.addEventListener("load", function () {
+        if (isScrollMode()) sliderGo(sliderIndex, true);
+        updateSliderPhotoScale();
+      });
 
       /* ---------- Services (home): quiet fade-in only ----------
          No photo switching and no hover linkage. Each block already
