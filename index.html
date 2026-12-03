@@ -272,29 +272,66 @@
       .svc-more .more-link::after{transform:scaleX(0)}
       .svc-more .more-link:hover::after,.svc-more .more-link:focus-visible::after{transform:scaleX(1)}
       /* ---------- Services quick guide (home, under the hero) ----------
-         The three services in one line each, so a first-time visitor
-         sees what we do before the works slider. Plain rows with
-         hairlines on the page background — no color band, no photos;
-         the full photo+text sets live further down the page. */
-      .svc-quick-sec{padding:76px 0 84px}
-      .svc-quick-head{margin-bottom:32px;position:relative;z-index:1}
-      .svc-quick-head .en{color:var(--accent-deep);font-weight:700;letter-spacing:.32em;font-size:11px;text-transform:uppercase;display:block}
-      .svc-quick-head h2{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(25px,3.2vw,32px);margin:10px 0;line-height:1.45;letter-spacing:.03em;color:var(--ink)}
+         Editorial index, not a miniature of the detail section:
+         no photos, no catch-copy headlines — the grade comes from
+         type scale and space alone (the EIGHT DESIGN / Zero index
+         pattern, rebuilt in Masatsuji's cream, dark brown and vivid
+         orange). Oversized outline numerals in Mincho with an
+         orange stroke fill solid orange on hover; the service name
+         is set large in Mincho with a small letterspaced English
+         sub-label; one quiet line of description; a circled arrow
+         at the right edge fills orange on hover. Everything is
+         visible at rest — hover only recolours, nothing switches,
+         slides or hides. The detailed photo+text sets live further
+         down the page and on the services page. */
+      .svc-quick-sec{padding:104px 0 112px}
+      .svc-quick-head{margin-bottom:54px;position:relative;z-index:1}
+      .svc-quick-head .en{color:var(--accent);font-weight:700;letter-spacing:.34em;font-size:11.5px;text-transform:uppercase;display:block}
+      .svc-quick-head h2{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(32px,4.2vw,44px);margin:14px 0;line-height:1.4;letter-spacing:.04em;color:var(--ink)}
       .svc-quick-head p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.9;max-width:640px}
-      .svc-quick{border-top:1px solid var(--line);position:relative;z-index:1}
-      .svc-quick-item{display:flex;align-items:center;gap:24px;padding:24px 12px;border-bottom:1px solid var(--line);text-decoration:none}
-      .svc-quick-num{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:21px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
-      .svc-quick-body{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;min-width:0}
-      .svc-quick-name{font-weight:700;font-size:17.5px;letter-spacing:.05em;color:var(--ink);white-space:nowrap}
-      .svc-quick-desc{font-size:14.5px;line-height:1.8;color:var(--ink-2)}
-      .svc-quick-arr{margin-left:auto;font-weight:700;color:var(--accent-deep);transition:transform .3s cubic-bezier(.6,0,.2,1)}
+      .svc-quick{border-top:2px solid var(--ink);position:relative;z-index:1}
+      .svc-quick-item{
+        display:grid;grid-template-columns:168px 1fr 56px;align-items:center;gap:36px;
+        padding:42px 10px;border-bottom:1px solid var(--line);text-decoration:none;
+      }
+      .svc-quick-num{
+        font-family:"Shippori Mincho B1",serif;font-weight:700;line-height:.95;
+        font-size:clamp(64px,7.5vw,92px);font-variant-numeric:tabular-nums;
+        color:transparent;-webkit-text-stroke:1.5px rgba(255,106,0,.75);
+        transition:color .35s ease;
+      }
+      .svc-quick-item:hover .svc-quick-num,.svc-quick-item:focus-visible .svc-quick-num{color:var(--accent)}
+      .svc-quick-body{display:block;min-width:0}
+      .svc-quick-title{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+      .svc-quick-name{
+        font-family:"Shippori Mincho B1",serif;font-weight:700;letter-spacing:.04em;
+        font-size:clamp(25px,3.1vw,33px);line-height:1.35;color:var(--ink);transition:color .25s ease;
+      }
+      .svc-quick-en{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent-deep);white-space:nowrap}
       .svc-quick-item:hover .svc-quick-name,.svc-quick-item:focus-visible .svc-quick-name{color:var(--accent-deep)}
-      .svc-quick-item:hover .svc-quick-arr,.svc-quick-item:focus-visible .svc-quick-arr{transform:translateX(4px)}
+      .svc-quick-desc{display:block;font-size:14.5px;line-height:1.85;color:var(--ink-2);max-width:58ch}
+      .svc-quick-arr{
+        width:56px;height:56px;border:1.5px solid var(--ink-2);border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        font-size:19px;color:var(--ink);margin-left:auto;
+        transition:background .3s ease,border-color .3s ease,color .3s ease,transform .3s cubic-bezier(.6,0,.2,1);
+      }
+      .svc-quick-item:hover .svc-quick-arr,.svc-quick-item:focus-visible .svc-quick-arr{
+        background:var(--accent);border-color:var(--accent);color:#fff;transform:translateX(5px);
+      }
+      @media (max-width:820px){
+        .svc-quick-item{grid-template-columns:104px 1fr 48px;gap:22px;padding:34px 6px}
+        .svc-quick-num{font-size:60px}
+        .svc-quick-arr{width:48px;height:48px;font-size:17px}
+      }
       @media (max-width:640px){
-        .block.svc-quick-sec{padding:56px 0 62px}
-        .svc-quick-item{gap:16px;padding:20px 4px}
-        .svc-quick-body{flex-direction:column;gap:2px}
-        .svc-quick-name{white-space:normal;font-size:16.5px}
+        .block.svc-quick-sec{padding:72px 0 80px}
+        .svc-quick-head{margin-bottom:38px}
+        .svc-quick-item{grid-template-columns:1fr auto;gap:6px 16px;padding:28px 2px;align-items:start}
+        .svc-quick-num{grid-column:1/-1;font-size:46px;-webkit-text-stroke-width:1.2px;margin-bottom:2px}
+        .svc-quick-title{flex-direction:column;gap:5px;margin-bottom:8px}
+        .svc-quick-name{font-size:23px}
+        .svc-quick-arr{width:42px;height:42px;font-size:15px;align-self:center}
       }
       .svc-detail{scroll-margin-top:96px}
       .tag-row{display:flex;gap:14px;flex-wrap:wrap}
@@ -1072,25 +1109,34 @@
             </div>
             <div class="svc-quick">
               <a class="svc-quick-item" href="#/services/svc-renovation" data-nav="services">
-                <span class="svc-quick-num">01</span>
+                <span class="svc-quick-num" aria-hidden="true">01</span>
                 <span class="svc-quick-body">
-                  <span class="svc-quick-name">住宅リフォーム</span>
+                  <span class="svc-quick-title">
+                    <span class="svc-quick-name">住宅リフォーム</span>
+                    <span class="svc-quick-en" aria-hidden="true">Renovation</span>
+                  </span>
                   <span class="svc-quick-desc">水回り・内装・外壁まで、部分工事から住まい全体のリノベーションまで対応します。</span>
                 </span>
                 <span class="svc-quick-arr" aria-hidden="true">→</span>
               </a>
               <a class="svc-quick-item" href="#/services/svc-shop" data-nav="services">
-                <span class="svc-quick-num">02</span>
+                <span class="svc-quick-num" aria-hidden="true">02</span>
                 <span class="svc-quick-body">
-                  <span class="svc-quick-name">店舗・施設の施工</span>
+                  <span class="svc-quick-title">
+                    <span class="svc-quick-name">店舗・施設の施工</span>
+                    <span class="svc-quick-en" aria-hidden="true">Shop &amp; Facility</span>
+                  </span>
                   <span class="svc-quick-desc">カフェ・美容サロン・クリニックなどの新装・改装工事をお引き受けします。</span>
                 </span>
                 <span class="svc-quick-arr" aria-hidden="true">→</span>
               </a>
               <a class="svc-quick-item" href="#/services/svc-consult" data-nav="services">
-                <span class="svc-quick-num">03</span>
+                <span class="svc-quick-num" aria-hidden="true">03</span>
                 <span class="svc-quick-body">
-                  <span class="svc-quick-name">新築・リノベーションの相談</span>
+                  <span class="svc-quick-title">
+                    <span class="svc-quick-name">新築・リノベーションの相談</span>
+                    <span class="svc-quick-en" aria-hidden="true">Consultation</span>
+                  </span>
                   <span class="svc-quick-desc">新築かリフォームか迷う段階から。相談・見積もりは無料です。</span>
                 </span>
                 <span class="svc-quick-arr" aria-hidden="true">→</span>
