@@ -451,10 +451,13 @@
            and each card settles exactly in place (mandatory snap +
            snap-stop always), never half-way. Cards are 92% of the
            viewport width and snap to the centre, so the previous and
-           next photos peek only slightly from both sides — just
-           enough to show more photos remain, keeping the eye on the
-           centred photo. The first / last cards get a 4%
-           side margin ((100% - 92%) / 2) so they centre too. */
+           next photos peek from both sides. The first / last cards
+           get a 4% side margin ((100% - 92%) / 2) so they centre too.
+           Centre emphasis (size only): the script scales each card's
+           PHOTO by its distance from the viewport centre — 1.0 at
+           the centre, ~0.9 one card away — so the centred photo
+           reads largest and the side photos smaller. Colour, opacity
+           and brightness are never touched. */
         .slider-viewport{
           overflow-x:auto;overflow-y:hidden;
           scroll-snap-type:x mandatory;
@@ -468,6 +471,9 @@
         .slider-track .work-card{flex:0 0 92%;scroll-snap-align:center;scroll-snap-stop:always}
         .slider-track .work-card:first-child{margin-left:4%}
         .slider-track .work-card:last-child{margin-right:4%}
+        /* the photo (not the card) carries the centre-emphasis scale;
+           layout and snap positions are unaffected by the transform */
+        .slider-card .ph{will-change:transform}
         .slider-arrow.prev,.slider-arrow.next{display:none}
         .slider-mini-nav{display:none!important}
       }
@@ -475,7 +481,7 @@
         /* Phone: stack the heading above the counter so neither is
            squeezed. No arrow buttons at this width either — the
            92%-wide snap scroll from the 1020px block applies, with
-           the neighbouring photos peeking only slightly on both sides.
+           the neighbouring photos peeking on both sides.
            Titles and the data line stay fully readable (unclamped). */
         .works-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin-bottom:28px}
         .works-top .sec-head{width:100%}
@@ -2208,14 +2214,47 @@
         sliderTrack.style.transform = "translateX(" + (-sliderIndex * step) + "px)";
         setSliderCounter(sliderIndex);
       }
+      /* Scroll mode centre emphasis (SIZE ONLY): each card's photo
+         is scaled by how close the card's centre is to the viewport
+         centre — 1.0 at the centre, easing to 0.9 one card-step
+         away and holding there. Nothing else changes: no dimming,
+         no greying, no opacity or colour shift. The transform sits
+         on the photo box only, so card layout, snap positions and
+         the text under each photo never move. In PC mode every
+         photo is cleared back to scale 1. */
+      function updateSliderPhotoScale() {
+        var cards = sliderTrack.children;
+        if (!isScrollMode()) {
+          for (var c = 0; c < cards.length; c++) {
+            var phC = cards[c].querySelector(".ph");
+            if (phC && phC.style.transform) phC.style.transform = "";
+          }
+          return;
+        }
+        var step = sliderStep();
+        if (!step) return;
+        var viewRect = sliderViewport.getBoundingClientRect();
+        var centre = viewRect.left + viewRect.width / 2;
+        for (var i = 0; i < cards.length; i++) {
+          var ph = cards[i].querySelector(".ph");
+          if (!ph) continue;
+          var r = cards[i].getBoundingClientRect();
+          var dist = Math.abs((r.left + r.width / 2) - centre) / step;
+          var t = Math.min(1, dist);
+          var s = 1 - 0.1 * t;
+          ph.style.transform = "scale(" + s.toFixed(4) + ")";
+        }
+      }
       /* Scroll mode: keep the counter in sync with the actual scroll
-         position (also while the snap is settling). */
+         position (also while the snap is settling), and keep the
+         centre-emphasis photo sizes in sync with the same frame. */
       var sliderScrollRaf = null;
       sliderViewport.addEventListener("scroll", function () {
         if (!isScrollMode()) return;
         if (sliderScrollRaf) return;
         sliderScrollRaf = requestAnimationFrame(function () {
           sliderScrollRaf = null;
+          updateSliderPhotoScale();
           var step = sliderStep();
           if (!step) return;
           var idx = Math.round(sliderViewport.scrollLeft / step);
@@ -2284,11 +2323,13 @@
               var step = sliderStep();
               if (step) sliderViewport.scrollTo({ left: sliderIndex * step, behavior: "auto" });
               setSliderCounter(sliderIndex);
+              updateSliderPhotoScale();
             });
           } else {
             /* back to PC: clear the scroll offset, re-apply transform */
             sliderViewport.scrollLeft = 0;
             sliderGo(Math.min(sliderIndex, sliderMax()));
+            updateSliderPhotoScale();
           }
           return;
         }
@@ -2297,11 +2338,17 @@
           var stepR = sliderStep();
           if (stepR) sliderViewport.scrollTo({ left: sliderIndex * stepR, behavior: "auto" });
           setSliderCounter(sliderIndex);
+          updateSliderPhotoScale();
         } else {
           sliderGo(sliderIndex);
         }
       });
       sliderGo(0);
+      /* initial centre emphasis for the first centred card (scroll
+         mode); images loading later do not change card geometry,
+         but re-run once after full load to be safe */
+      requestAnimationFrame(updateSliderPhotoScale);
+      window.addEventListener("load", updateSliderPhotoScale);
 
       /* ---------- Services (home): quiet fade-in only ----------
          No photo switching and no hover linkage. Each block already
