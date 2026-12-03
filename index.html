@@ -449,11 +449,12 @@
         /* Tablet & phone: NO arrow buttons. The slider becomes a
            native horizontal scroll with snap: swipe / scroll to move,
            and each card settles exactly in place (mandatory snap +
-           snap-stop always), never half-way. Cards are 85% of the
+           snap-stop always), never half-way. Cards are 92% of the
            viewport width and snap to the centre, so the previous and
-           next photos peek in from both sides — it is obvious that
-           more photos remain. The first / last cards get a 7.5%
-           side margin ((100% - 85%) / 2) so they centre too. */
+           next photos peek only slightly from both sides — just
+           enough to show more photos remain, keeping the eye on the
+           centred photo. The first / last cards get a 4%
+           side margin ((100% - 92%) / 2) so they centre too. */
         .slider-viewport{
           overflow-x:auto;overflow-y:hidden;
           scroll-snap-type:x mandatory;
@@ -464,17 +465,17 @@
         }
         .slider-viewport::-webkit-scrollbar{display:none}
         .slider-track{gap:14px;transform:none!important;transition:none;padding-top:2px;padding-bottom:8px}
-        .slider-track .work-card{flex:0 0 85%;scroll-snap-align:center;scroll-snap-stop:always}
-        .slider-track .work-card:first-child{margin-left:7.5%}
-        .slider-track .work-card:last-child{margin-right:7.5%}
+        .slider-track .work-card{flex:0 0 92%;scroll-snap-align:center;scroll-snap-stop:always}
+        .slider-track .work-card:first-child{margin-left:4%}
+        .slider-track .work-card:last-child{margin-right:4%}
         .slider-arrow.prev,.slider-arrow.next{display:none}
         .slider-mini-nav{display:none!important}
       }
       @media (max-width:640px){
         /* Phone: stack the heading above the counter so neither is
            squeezed. No arrow buttons at this width either — the
-           85%-wide snap scroll from the 1020px block applies, with
-           the neighbouring photos peeking in on both sides.
+           92%-wide snap scroll from the 1020px block applies, with
+           the neighbouring photos peeking only slightly on both sides.
            Titles and the data line stay fully readable (unclamped). */
         .works-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin-bottom:28px}
         .works-top .sec-head{width:100%}
@@ -483,7 +484,7 @@
         .slider-counter .cur{font-size:24px}
         .slider-mini-nav{display:none!important}
         .slider-track{gap:14px}
-        .slider-track .work-card{flex-basis:85%}
+        .slider-track .work-card{flex-basis:92%}
         .slider-card .work-body h3{
           font-size:17px;line-height:1.65;min-height:0;
           display:block;-webkit-line-clamp:unset;-webkit-box-orient:unset;overflow:visible;
