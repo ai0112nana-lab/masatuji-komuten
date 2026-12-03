@@ -480,6 +480,16 @@
         /* the photo (not the card) carries the centre-emphasis scale;
            layout and snap positions are unaffected by the transform */
         .slider-card .ph{will-change:transform}
+        /* Peek cards show the photo ONLY: the caption under a side
+           photo (category / region / title / data line) stays laid
+           out but invisible until its card becomes the centred one.
+           .is-center is toggled by the same centre check that drives
+           the counter and the photo scale (updateSliderPhotoScale).
+           Hiding is opacity + visibility only — the caption keeps
+           its space, so card heights never change and nothing jumps
+           while scrolling. The short fade keeps the switch calm. */
+        .slider-card .slider-body{opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+        .slider-card.is-center .slider-body{opacity:1;visibility:visible;transition:opacity .28s ease}
         .slider-arrow.prev,.slider-arrow.next{display:none}
         .slider-mini-nav{display:none!important}
       }
@@ -2310,6 +2320,7 @@
               phC.style.transform = "";
               phC.style.transformOrigin = "";
             }
+            cards[c].classList.remove("is-center");
           }
           return;
         }
@@ -2327,6 +2338,10 @@
           var s = 1 - 0.15 * t;
           ph.style.transformOrigin = cardCentre < centre - 1 ? "100% 50%" : (cardCentre > centre + 1 ? "0% 50%" : "50% 50%");
           ph.style.transform = "scale(" + s.toFixed(4) + ")";
+          /* caption visibility follows the SAME centre judgement:
+             only the card within half a step of the centre shows
+             its caption (CSS fades it in/out; the space is kept) */
+          cards[i].classList.toggle("is-center", dist < 0.5);
         }
       }
       /* Scroll mode: keep the counter in sync with the actual scroll
