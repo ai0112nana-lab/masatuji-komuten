@@ -253,16 +253,26 @@
       .kod-wide .tag{color:var(--accent-deep)}
       .kod-wide h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(24px,3vw,32px);line-height:1.55;margin:16px 0 14px;color:var(--ink)}
       .kod-wide p{margin:0;font-size:15px;line-height:2;color:var(--ink-2);max-width:46ch}
-      .kod-wide figure{margin:0;overflow:hidden}
-      .kod-wide img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-      /* 2) photo / text side by side, offset */
-      .kod-split{display:grid;grid-template-columns:1fr 1.15fr;gap:0;align-items:stretch;margin-top:110px}
-      .kod-split .txt{padding:64px 56px 64px 0;display:flex;flex-direction:column;justify-content:center}
+      .kod-wide figure{margin:0;overflow:hidden;aspect-ratio:4/3;align-self:start}
+      .kod-wide img{width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:4/3}
+      /* 2) photo / text side by side — the SAME set geometry as 01:
+         same full-viewport breakout, same column split and the same
+         text-column padding, so the photo column is exactly as wide
+         as 01's and every photo renders at one identical size and
+         4/3 ratio on PC and phone alike. (02 / 03 used to sit inside
+         the wrap only, which made their photos narrower and shorter
+         than 01's.) The text's left edge still lines up with the
+         wrap edge, exactly where it was before. */
+      .kod-split{
+        display:grid;grid-template-columns:1fr 1.15fr;gap:0;align-items:stretch;margin-top:110px;
+        width:100vw;margin-left:calc(50% - 50vw);
+      }
+      .kod-split .txt{padding:64px 56px 64px max(32px,calc((100vw - 1180px)/2 + 32px));display:flex;flex-direction:column;justify-content:center}
       .kod-split .tag{color:var(--accent-deep)}
       .kod-split h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(24px,3vw,32px);line-height:1.55;margin:16px 0 14px;color:var(--ink)}
       .kod-split p{margin:0;font-size:15px;line-height:2;color:var(--ink-2);max-width:46ch}
-      .kod-split figure{margin:0;overflow:hidden}
-      .kod-split img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+      .kod-split figure{margin:0;overflow:hidden;aspect-ratio:4/3;align-self:start}
+      .kod-split img{width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:4/3}
       /* 3) same kod-split set as 02 (text left, photo right, same
          label position, heading size and spacing) — the heading's
          second line keeps its orange accent via .o */
@@ -762,11 +772,20 @@
       .wd-top .wd-lead{grid-area:lead;margin:0}
       /* Compact spec summary for this page: a small label over each
          value in a tight two-column grid, instead of one tall table
-         row per item (the company profile keeps the table). */
-      .wd-spec{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:2px solid var(--ink)}
-      .wd-spec-item{padding:12px 14px 11px;border-bottom:1px solid var(--line);min-width:0}
-      .wd-spec-item dt{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-2);margin:0 0 3px}
-      .wd-spec-item dd{margin:0;font-size:15px;font-weight:500;color:var(--ink);line-height:1.55}
+         row per item (the company profile keeps the table).
+         The whole grid sits on one white panel with a thin orange
+         frame and a thicker orange top edge, so it reads as a single
+         block apart from the cream page ground (and apart from the
+         contact page's #FFF1DE side card). Labels are vivid orange
+         and heavy; values are larger, bolder dark brown — the label /
+         value distinction is readable at a glance. Row dividers stay
+         hairlines, in the stronger line colour so they hold up on
+         white. */
+      .wd-spec{display:grid;grid-template-columns:1fr 1fr;margin:0;background:#FFFFFF;border:1.5px solid var(--accent);border-top:4px solid var(--accent);padding:8px 20px 10px}
+      .wd-spec-item{padding:13px 2px 12px;border-bottom:1px solid var(--line);min-width:0}
+      .wd-spec-item:last-child{border-bottom:none}
+      .wd-spec-item dt{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--accent);margin:0 0 4px}
+      .wd-spec-item dd{margin:0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.55}
       .wd-spec-wide{grid-column:1/-1}
       html.js .wd-spec .wd-spec-item{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.3,1)}
       html.js .wd-spec .wd-spec-item:nth-child(2){transition-delay:.06s}
@@ -780,8 +799,9 @@
         .wd-top{grid-template-columns:1fr;gap:20px;grid-template-areas:"head" "photo" "side" "lead";margin-bottom:30px}
         .wd-head h2{font-size:26px;line-height:1.5}
         .work-detail-photo img{aspect-ratio:16/10}
-        .wd-spec-item{padding:10px 12px 9px}
-        .wd-spec-item dd{font-size:14.5px}
+        .wd-spec{padding:6px 16px 8px}
+        .wd-spec-item{padding:11px 2px 10px}
+        .wd-spec-item dd{font-size:15.5px}
       }
       .back-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);background:none;border:none;cursor:pointer;padding:10px 2px;font-size:14px;min-height:44px}
       .back-link:hover{color:var(--accent-deep)}
@@ -1128,7 +1148,7 @@
         .kod-wide{grid-template-columns:1fr}
         .kod-wide .txt{padding:0 20px 26px}
         .kod-split{grid-template-columns:1fr;margin-top:72px}
-        .kod-split .txt{padding:0 0 26px}
+        .kod-split .txt{padding:0 20px 26px}
         .svc-more{margin-top:56px}
         .svc-more .more-link{font-size:17px}
         .work-grid{grid-template-columns:1fr;gap:44px}
