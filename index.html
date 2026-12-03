@@ -50,12 +50,19 @@
         --line-soft:#F7D6A8;
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
+      /* Horizontal-overflow guard: BOTH html and body clip sideways
+         overflow. iOS Safari ignores overflow-x:hidden set on body
+         alone, which let oversized decorative elements widen the
+         whole page past the phone's screen. "clip" is declared after
+         "hidden" as a progressive upgrade: browsers that know clip
+         use it (it never creates a scroll container, so the sticky
+         header keeps working); older ones keep the hidden fallback. */
+      html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
       body{
         margin:0;background:var(--bg);color:var(--body);
         font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
         font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased;letter-spacing:.02em;
-        overflow-x:hidden;
+        overflow-x:hidden;overflow-x:clip;
       }
       img{max-width:100%;display:block}
       a{color:inherit}
@@ -130,7 +137,7 @@
       .mobile-nav a:last-child{border-bottom:none}
       .mobile-nav a[aria-current="page"]{color:var(--accent-deep)}
 
-      .page{display:none}
+      .page{display:none;overflow-x:hidden;overflow-x:clip}
       .page.active{display:block}
 
       /* ---------- line-mask headline rise (motion 1, unified) ---------- */
@@ -187,7 +194,15 @@
       html.js .hero-scroll{opacity:0;transition:opacity .7s ease 1.15s}
       html.js .hero-ready .hero-scroll{opacity:1}
       /* ---------- Sections: ghost type + vertical label ---------- */
-      section.block{position:relative}
+      /* Each block clips its own sideways overflow at the section
+         edge: the oversized outline ghost type (and its scroll-drift
+         transform) is MEANT to run off the right edge and be cut
+         there — the cut-off look stays exactly as designed, but the
+         overhang can no longer widen the page on phones. This clips
+         the section box only; inner horizontal scrollers (the works
+         slider viewport, the other-works rail) live inside the
+         section and keep scrolling as before. */
+      section.block{position:relative;overflow-x:hidden;overflow-x:clip}
       .block-photo{padding:140px 0}
       .block-info{padding:80px 0}
       .block-cream{background:var(--cream)}
