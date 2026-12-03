@@ -264,9 +264,10 @@
       .svc-link:hover::after,.svc-link:focus-visible::after{transform:scaleX(1)}
       .svc-link .arr{transition:transform .3s cubic-bezier(.6,0,.2,1)}
       .svc-link:hover .arr{transform:translateX(4px)}
-      /* quiet scroll-in fade only; content is visible without JS after fallback */
-      html.js .svc-block{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
-      html.js .svc-block.inview{opacity:1;transform:none}
+      /* Services blocks are always fully visible at rest — no
+         scroll-in hiding, so every photo, text and link can be
+         reached without scrolling or waiting for a reveal. */
+      html.js .svc-block{opacity:1;transform:none}
       .svc-more{margin:88px 0 0;text-align:center;position:relative;z-index:1}
       .svc-more .more-link{font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em}
       .svc-more .more-link::after{transform:scaleX(0)}
@@ -1108,82 +1109,6 @@
             <span class="hero-scroll" aria-hidden="true">SCROLL</span>
           </div>
         </div>
-        <!-- Quick guide: the three services, one line each -->
-        <section class="block block-info svc-quick-sec">
-          <div class="wrap">
-            <div class="svc-quick-head">
-              <span class="en">Services</span>
-              <h2>できること</h2>
-              <p>住まいのリフォームと、お店・施設の施工、新築のご相談まで。気になる項目から、詳しい内容をご覧いただけます。</p>
-            </div>
-            <div class="svc-quick">
-              <a class="svc-quick-item" href="#/services/svc-renovation" data-nav="services">
-                <span class="svc-quick-num" aria-hidden="true">01</span>
-                <span class="svc-quick-body">
-                  <span class="svc-quick-title">
-                    <span class="svc-quick-name">住宅リフォーム</span>
-                    <span class="svc-quick-en" aria-hidden="true">Renovation</span>
-                  </span>
-                  <span class="svc-quick-desc">水回り・内装・外壁まで、部分工事から住まい全体のリノベーションまで対応します。</span>
-                </span>
-                <span class="svc-quick-arr" aria-hidden="true">→</span>
-              </a>
-              <a class="svc-quick-item" href="#/services/svc-shop" data-nav="services">
-                <span class="svc-quick-num" aria-hidden="true">02</span>
-                <span class="svc-quick-body">
-                  <span class="svc-quick-title">
-                    <span class="svc-quick-name">店舗・施設の施工</span>
-                    <span class="svc-quick-en" aria-hidden="true">Shop &amp; Facility</span>
-                  </span>
-                  <span class="svc-quick-desc">カフェ・美容サロン・クリニックなどの新装・改装工事をお引き受けします。</span>
-                </span>
-                <span class="svc-quick-arr" aria-hidden="true">→</span>
-              </a>
-              <a class="svc-quick-item" href="#/services/svc-consult" data-nav="services">
-                <span class="svc-quick-num" aria-hidden="true">03</span>
-                <span class="svc-quick-body">
-                  <span class="svc-quick-title">
-                    <span class="svc-quick-name">新築・リノベーションの相談</span>
-                    <span class="svc-quick-en" aria-hidden="true">Consultation</span>
-                  </span>
-                  <span class="svc-quick-desc">新築かリフォームか迷う段階から。相談・見積もりは無料です。</span>
-                </span>
-                <span class="svc-quick-arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section class="block block-photo">
-          <span class="ghost" data-ghost aria-hidden="true">WORKS</span>
-          <span class="v-label" aria-hidden="true">施工事例</span>
-          <div class="wrap">
-            <div class="works-top">
-              <div class="sec-head">
-                <h2 style="margin-top:37px"><span class="mask-line"><span>施工事例</span></span></h2>
-                <p>神戸市西区を中心に手がけた、住まいとお店の事例です。（掲載写真は施工イメージです）</p>
-              </div>
-              <div class="slider-meta">
-                <span class="slider-counter" aria-hidden="true"><span class="cur" id="sliderCur">01</span> / 08</span>
-                <span class="slider-mini-nav">
-                  <button class="slider-arrow mini" id="sliderPrevM" type="button" aria-label="前の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-                  <button class="slider-arrow mini" id="sliderNextM" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-                </span>
-              </div>
-            </div>
-            <div class="works-slider">
-              <div class="slider-viewport" id="sliderViewport" tabindex="0" role="region" aria-roledescription="カルーセル" aria-label="施工事例スライダー。左右の矢印キーでも移動できます">
-                <div class="slider-track" id="sliderTrack"></div>
-              </div>
-              <button class="slider-arrow prev" id="sliderPrev" type="button" aria-label="前の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button class="slider-arrow next" id="sliderNext" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-            <p class="works-more">
-              <a class="more-link" href="#/works" data-nav="works">施工事例をすべて見る（全8件）<span aria-hidden="true"> →</span></a>
-            </p>
-          </div>
-        </section>
-
         <section class="block block-info block-cream">
           <span class="ghost" data-ghost aria-hidden="true">SERVICES</span>
           <span class="v-label" aria-hidden="true">事業内容</span>
@@ -1231,6 +1156,36 @@
             </div>
             <p class="svc-more">
               <a class="more-link" href="#/services" data-nav="services">事業内容を詳しく見る<span aria-hidden="true"> →</span></a>
+            </p>
+          </div>
+        </section>
+
+        <section class="block block-photo">
+          <span class="ghost" data-ghost aria-hidden="true">WORKS</span>
+          <span class="v-label" aria-hidden="true">施工事例</span>
+          <div class="wrap">
+            <div class="works-top">
+              <div class="sec-head">
+                <h2 style="margin-top:37px"><span class="mask-line"><span>施工事例</span></span></h2>
+                <p>神戸市西区を中心に手がけた、住まいとお店の事例です。（掲載写真は施工イメージです）</p>
+              </div>
+              <div class="slider-meta">
+                <span class="slider-counter" aria-hidden="true"><span class="cur" id="sliderCur">01</span> / 08</span>
+                <span class="slider-mini-nav">
+                  <button class="slider-arrow mini" id="sliderPrevM" type="button" aria-label="前の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                  <button class="slider-arrow mini" id="sliderNextM" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                </span>
+              </div>
+            </div>
+            <div class="works-slider">
+              <div class="slider-viewport" id="sliderViewport" tabindex="0" role="region" aria-roledescription="カルーセル" aria-label="施工事例スライダー。左右の矢印キーでも移動できます">
+                <div class="slider-track" id="sliderTrack"></div>
+              </div>
+              <button class="slider-arrow prev" id="sliderPrev" type="button" aria-label="前の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="slider-arrow next" id="sliderNext" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <p class="works-more">
+              <a class="more-link" href="#/works" data-nav="works">施工事例をすべて見る（全8件）<span aria-hidden="true"> →</span></a>
             </p>
           </div>
         </section>
