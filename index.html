@@ -773,18 +773,21 @@
       /* Compact spec summary for this page: a small label over each
          value in a tight two-column grid, instead of one tall table
          row per item (the company profile keeps the table).
-         The whole grid sits on one white panel with a thin orange
-         frame and a thicker orange top edge, so it reads as a single
-         block apart from the cream page ground (and apart from the
-         contact page's #FFF1DE side card). Labels are vivid orange
-         and heavy; values are larger, bolder dark brown — the label /
-         value distinction is readable at a glance. Row dividers stay
-         hairlines, in the stronger line colour so they hold up on
-         white. */
-      .wd-spec{display:grid;grid-template-columns:1fr 1fr;margin:0;background:#FFFFFF;border:1.5px solid var(--accent);border-top:4px solid var(--accent);padding:8px 20px 10px}
-      .wd-spec-item{padding:13px 2px 12px;border-bottom:1px solid var(--line);min-width:0}
+         Toned down on request (the white panel with the orange
+         frame and thick orange top edge stood out too much): the
+         panel now sits on a ground barely lighter than the page
+         cream, framed only by a hairline in the soft divider
+         colour, so it blends into the page instead of floating
+         apart from it. The panel corners are softly rounded
+         (12px) to match that calmer feel; the inner dividers and
+         item layout are unchanged. Labels are quiet dark brown bold; values
+         keep their larger, bolder dark brown — the label / value
+         distinction stays readable at a glance. Row dividers are
+         the same soft hairlines. */
+      .wd-spec{display:grid;grid-template-columns:1fr 1fr;margin:0;background:#FFFDF8;border:1px solid var(--line-soft);border-radius:12px;padding:8px 20px 10px}
+      .wd-spec-item{padding:13px 2px 12px;border-bottom:1px solid var(--line-soft);min-width:0}
       .wd-spec-item:last-child{border-bottom:none}
-      .wd-spec-item dt{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--accent);margin:0 0 4px}
+      .wd-spec-item dt{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink-2);margin:0 0 4px}
       .wd-spec-item dd{margin:0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.55}
       .wd-spec-wide{grid-column:1/-1}
       html.js .wd-spec .wd-spec-item{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.3,1)}
