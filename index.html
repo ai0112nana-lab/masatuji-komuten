@@ -1027,17 +1027,23 @@
       .flow-cust{border-radius:10px;padding:14px 18px}
       /* Construction sub-steps as a row of small cards. */
       .flow-substeps{
-        display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+        display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
         border-top:none;padding:0;margin-top:22px;
       }
       .flow-substeps li{
         flex-direction:column;gap:6px;align-items:flex-start;
         background:#FFF7EC;border:1px solid var(--line-soft);border-radius:10px;
-        padding:12px 12px 10px;font-size:12.5px;line-height:1.7;
+        padding:12px 10px 10px;font-size:12px;line-height:1.7;letter-spacing:0;
+        word-break:keep-all;
       }
+      .flow-substeps li>span{width:100%}
       .flow-substeps .sn{color:var(--accent-deep);font-size:13px}
-      .flow-substeps strong{display:block;font-size:13.5px;margin-bottom:3px}
-      @media (max-width:1020px){
+      .flow-substeps strong{display:block;font-size:13px;letter-spacing:0;white-space:nowrap;margin-bottom:3px}
+      /* Meaning-sized chunks: lines may break between chunks, never inside a word. */
+      .flow-substeps .nb{display:inline-block}
+      /* 5-across only fits once the wrap is at full width; below that the
+         text column (and each card) gets too narrow for unbroken words. */
+      @media (max-width:1179px){
         .flow-substeps{grid-template-columns:repeat(3,1fr)}
       }
       @media (max-width:820px){
@@ -1061,11 +1067,11 @@
       #page-flow .flow-page-sec .wrap{position:relative;z-index:1}
       .flow-deco{position:absolute;z-index:0;pointer-events:none}
       .flow-deco--1{top:-80px;right:-100px;width:430px;transform:rotate(8deg)}
-      .flow-deco--2{top:37%;left:-150px;width:390px;transform:rotate(-10deg)}
+      .flow-deco--2{top:37%;left:-80px;width:390px;transform:rotate(-10deg)}
       .flow-deco--3{bottom:-100px;right:-70px;width:370px;transform:rotate(14deg)}
       @media (max-width:820px){
         .flow-deco--1{width:280px;top:-60px;right:-120px}
-        .flow-deco--2{width:250px;left:-130px}
+        .flow-deco--2{width:250px;left:-75px}
         .flow-deco--3{width:240px;bottom:-70px;right:-110px}
       }
 
@@ -2123,11 +2129,11 @@
                     <li>生活への影響を抑えた工程にします</li>
                   </ul>
                   <ul class="flow-substeps" aria-label="工事の小工程">
-                    <li><span class="sn">5-1</span><span><strong>解体・撤去</strong>既存部分を解体し、廃材を搬出</span></li>
-                    <li><span class="sn">5-2</span><span><strong>下地づくり</strong>壁・床・天井の下地を整える</span></li>
-                    <li><span class="sn">5-3</span><span><strong>配管・電気工事</strong>給排水と配線を間取りに合わせる</span></li>
-                    <li><span class="sn">5-4</span><span><strong>内装工事</strong>設備の設置と内装の造作</span></li>
-                    <li><span class="sn">5-5</span><span><strong>仕上げ・清掃</strong>最終仕上げ・清掃と動作確認</span></li>
+                    <li><span class="sn">5-1</span><span><strong>解体・撤去</strong><span class="nb">既存を解体し</span><span class="nb">廃材を搬出</span></span></li>
+                    <li><span class="sn">5-2</span><span><strong>下地づくり</strong><span class="nb">壁・床・天井の</span><span class="nb">下地を整える</span></span></li>
+                    <li><span class="sn">5-3</span><span><strong>配管・電気</strong><span class="nb">給排水と配線</span><span class="nb">間取りに合わせ</span></span></li>
+                    <li><span class="sn">5-4</span><span><strong>内装工事</strong><span class="nb">設備の設置と</span><span class="nb">内装の造作</span></span></li>
+                    <li><span class="sn">5-5</span><span><strong>仕上げ・清掃</strong><span class="nb">最後に清掃と</span><span class="nb">動作を確認</span></span></li>
                   </ul>
                   <p class="flow-cust"><span class="clabel">お客様にしていただくこと</span><span>気になる点は、その場でお声がけください</span></p>
                 </div>
