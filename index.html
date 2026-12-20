@@ -1159,6 +1159,13 @@
       .more-link:hover,.svc-link:hover{color:var(--accent-deep)}
 
       /* ---------- Responsive ---------- */
+      /* The vertical side labels sit in the margin outside the
+         1180px wrap; below ~1300px that margin is too narrow and
+         the label overlaps content (e.g. the works filter count),
+         so hide them there. */
+      @media (max-width:1300px){
+        .v-label{display:none}
+      }
       @media (max-width:1020px){
         nav.main{display:none}
         /* nav (which carried margin-left:auto) is gone, so push the CTA
