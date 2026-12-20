@@ -977,49 +977,22 @@
 
       /* ---------- Flow page redesign (2026-12-20) ----------
          Layout borrowed in spirit from other builders' flow pages
-         (phase groupings, an at-a-glance step map with durations,
+         (phase groupings,
          numbered photo+text sets) and rebuilt in Masatsuji colours.
          Everything is visible without interaction; orange is used
          only as points (labels, badges, markers). */
-      .flow-overview{border-radius:14px;padding:28px 32px;margin-bottom:28px}
+      .flow-overview{border-radius:14px;padding:24px 32px;margin-bottom:8px}
       .flow-overview p{font-size:clamp(19px,2.6vw,25px)}
       .flow-overview .ov-free{
         margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.8;
       }
       .flow-overview .ov-free strong{color:var(--accent-deep)}
-      /* At-a-glance step map: six columns, number / name / duration,
-         each cell jumps to its step. */
-      .flow-map{margin:0 0 8px;position:relative;z-index:1}
-      .flow-map ol{
-        list-style:none;margin:0;padding:0;display:grid;
-        grid-template-columns:repeat(6,1fr);
-        border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
-      }
-      .flow-map li{position:relative}
-      .flow-map li + li{border-left:1px solid var(--line-soft)}
-      .flow-map a{
-        display:block;padding:18px 14px 16px;text-decoration:none;color:var(--ink);min-height:44px;
-      }
-      .flow-map .mn{
-        display:block;font-size:10.5px;font-weight:900;letter-spacing:.22em;color:var(--accent-deep);
-      }
-      .flow-map .mt{
-        display:block;margin-top:6px;font-family:"Shippori Mincho B1",serif;
-        font-weight:700;font-size:16.5px;line-height:1.5;
-      }
-      .flow-map .md{display:block;margin-top:4px;font-size:12px;color:var(--ink-2);line-height:1.6}
-      .flow-map li:not(:last-child) a::after{
-        content:"›";position:absolute;right:-7px;top:34px;z-index:1;
-        color:var(--accent);font-size:18px;font-weight:700;line-height:1;
-        background:var(--bg);padding:2px 0;
-      }
-      .flow-map a:hover .mt{color:var(--accent-deep)}
       /* Phase headers group the six steps into three stages. */
       .flow-phase{
         display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
-        margin:88px 0 44px;position:relative;z-index:1;
+        margin:64px 0 36px;position:relative;z-index:1;
       }
-      .flow-phase:first-of-type{margin-top:72px}
+      .flow-phase:first-of-type{margin-top:48px}
       .flow-phase .ph-label{
         font-size:11px;font-weight:900;letter-spacing:.26em;color:#fff;
         background:var(--ink);padding:5px 12px;line-height:1.6;
@@ -1060,33 +1033,40 @@
       .flow-substeps li{
         flex-direction:column;gap:6px;align-items:flex-start;
         background:#FFF7EC;border:1px solid var(--line-soft);border-radius:10px;
-        padding:14px 14px 12px;font-size:12px;line-height:1.75;
+        padding:12px 12px 10px;font-size:12.5px;line-height:1.7;
       }
       .flow-substeps .sn{color:var(--accent-deep);font-size:13px}
-      .flow-substeps strong{display:block;font-size:13px;margin-bottom:2px}
+      .flow-substeps strong{display:block;font-size:13.5px;margin-bottom:3px}
       @media (max-width:1020px){
-        .flow-map ol{grid-template-columns:repeat(3,1fr)}
-        .flow-map li:nth-child(4){border-left:none}
-        .flow-map li:nth-child(n+4){border-top:1px solid var(--line-soft)}
-        .flow-map li:nth-child(3) a::after{display:none}
         .flow-substeps{grid-template-columns:repeat(3,1fr)}
       }
       @media (max-width:820px){
         .flow-step--detail{gap:0}
         .flow-overview .ov-free{margin-left:0}
-        .flow-phase{margin:64px 0 36px}
-        .flow-phase:first-of-type{margin-top:56px}
+        .flow-phase{margin:52px 0 30px}
+        .flow-phase:first-of-type{margin-top:40px}
       }
       @media (max-width:640px){
-        .flow-map ol{grid-template-columns:repeat(2,1fr)}
-        .flow-map li:nth-child(odd){border-left:none}
-        .flow-map li:nth-child(n+3){border-top:1px solid var(--line-soft)}
-        .flow-map li a::after{display:none}
-        .flow-map a{padding:14px 12px 12px}
-        .flow-map .mt{font-size:15px}
         .flow-substeps{grid-template-columns:repeat(2,1fr)}
         .flow-badge{width:50px;height:50px;font-size:17px;left:14px;bottom:14px}
         .flow-step--detail .flow-title{font-size:22px}
+      }
+
+      /* Background objects for the flow page: quiet geometric
+         clusters built from the logo's hexagon motif (outline +
+         pale fill + thin ring + one small solid orange hexagon).
+         Static only — no scroll or hover motion — and kept pale
+         enough never to fight the text. */
+      #page-flow .flow-page-sec{position:relative;overflow:hidden}
+      #page-flow .flow-page-sec .wrap{position:relative;z-index:1}
+      .flow-deco{position:absolute;z-index:0;pointer-events:none}
+      .flow-deco--1{top:-80px;right:-100px;width:430px;transform:rotate(8deg)}
+      .flow-deco--2{top:37%;left:-150px;width:390px;transform:rotate(-10deg)}
+      .flow-deco--3{bottom:-100px;right:-70px;width:370px;transform:rotate(14deg)}
+      @media (max-width:820px){
+        .flow-deco--1{width:280px;top:-60px;right:-120px}
+        .flow-deco--2{width:250px;left:-130px}
+        .flow-deco--3{width:240px;bottom:-70px;right:-110px}
       }
 
       /* ---------- FAQ ---------- */
@@ -1998,30 +1978,41 @@
         </div>
 
         <section class="flow-page-sec">
+          <svg class="flow-deco flow-deco--1" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <polygon points="120,14 212,67 212,173 120,226 28,173 28,67" fill="none" stroke="rgba(255,106,0,.30)" stroke-width="1.5"/>
+            <polygon points="120,48 183,84 183,156 120,192 57,156 57,84" fill="rgba(255,217,166,.30)" stroke="rgba(224,90,0,.22)" stroke-width="1"/>
+            <circle cx="196" cy="52" r="34" fill="none" stroke="rgba(74,56,35,.20)" stroke-width="1"/>
+            <polygon points="52,176 66,184 66,200 52,208 38,200 38,184" fill="#FF6A00" opacity=".55"/>
+            <polygon points="196,168 206,174 206,186 196,192 186,186 186,174" fill="none" stroke="rgba(255,106,0,.45)" stroke-width="1.2"/>
+          </svg>
+          <svg class="flow-deco flow-deco--2" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <polygon points="120,14 212,67 212,173 120,226 28,173 28,67" fill="none" stroke="rgba(255,106,0,.30)" stroke-width="1.5"/>
+            <polygon points="120,48 183,84 183,156 120,192 57,156 57,84" fill="rgba(255,217,166,.30)" stroke="rgba(224,90,0,.22)" stroke-width="1"/>
+            <circle cx="196" cy="52" r="34" fill="none" stroke="rgba(74,56,35,.20)" stroke-width="1"/>
+            <polygon points="52,176 66,184 66,200 52,208 38,200 38,184" fill="#FF6A00" opacity=".55"/>
+            <polygon points="196,168 206,174 206,186 196,192 186,186 186,174" fill="none" stroke="rgba(255,106,0,.45)" stroke-width="1.2"/>
+          </svg>
+          <svg class="flow-deco flow-deco--3" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <polygon points="120,14 212,67 212,173 120,226 28,173 28,67" fill="none" stroke="rgba(255,106,0,.30)" stroke-width="1.5"/>
+            <polygon points="120,48 183,84 183,156 120,192 57,156 57,84" fill="rgba(255,217,166,.30)" stroke="rgba(224,90,0,.22)" stroke-width="1"/>
+            <circle cx="196" cy="52" r="34" fill="none" stroke="rgba(74,56,35,.20)" stroke-width="1"/>
+            <polygon points="52,176 66,184 66,200 52,208 38,200 38,184" fill="#FF6A00" opacity=".55"/>
+            <polygon points="196,168 206,174 206,186 196,192 186,186 186,174" fill="none" stroke="rgba(255,106,0,.45)" stroke-width="1.2"/>
+          </svg>
           <div class="wrap">
             <div class="flow-overview">
               <span class="ov-label">全体の目安</span>
               <p>ご相談から完成・お引き渡しまで、目安は<span class="num">約2〜4か月</span>です。<span class="ov-note">※工事内容により異なります</span></p>
-              <p class="ov-free"><strong>ご相談・現地確認・お見積もりは無料</strong>です。<br />納得いただけてから、ご契約へ進みます。</p>
+              <p class="ov-free"><strong>ご相談・現地確認・お見積もりは無料</strong>です。</p>
             </div>
 
-            <nav class="flow-map" aria-label="ステップ早見表">
-              <ol>
-                <li><a href="#/flow/step-01"><span class="mn">STEP 01</span><span class="mt">ご相談</span><span class="md">無料・約1時間</span></a></li>
-                <li><a href="#/flow/step-02"><span class="mn">STEP 02</span><span class="mt">現地調査・プラン</span><span class="md">無料・約2〜3週間</span></a></li>
-                <li><a href="#/flow/step-03"><span class="mn">STEP 03</span><span class="mt">見積もり</span><span class="md">無料・約1〜2週間</span></a></li>
-                <li><a href="#/flow/step-04"><span class="mn">STEP 04</span><span class="mt">ご契約</span><span class="md">約1〜2時間</span></a></li>
-                <li><a href="#/flow/step-05"><span class="mn">STEP 05</span><span class="mt">施工</span><span class="md">約1〜3か月</span></a></li>
-                <li><a href="#/flow/step-06"><span class="mn">STEP 06</span><span class="mt">完成・お引き渡し</span><span class="md">アフターも随時対応</span></a></li>
-              </ol>
-            </nav>
 
             <div class="flow-steps">
               <div class="flow-phase">
                 <span class="ph-label">PHASE 01</span>
                 <h2>ご相談から見積もりまで</h2>
                 <span class="ph-range">STEP 01 – 03</span>
-                <p class="ph-note">ここまでは無料です。金額と内容に納得いただいてから、次の段階へ進みます。</p>
+                <p class="ph-note">ここまでは無料です。納得いただいてから次へ進みます。</p>
               </div>
 
               <article class="flow-step flow-step--detail" id="step-01">
@@ -2030,7 +2021,8 @@
                   <div class="flow-head"><span class="flow-num">01</span><span class="flow-en">Consultation</span></div>
                   <div class="flow-title-row">
                     <h2 class="flow-title">ご相談</h2>
-                    <span class="flow-tag">無料・約1時間</span>
+                    <span class="flow-free">無料</span>
+                    <span class="flow-tag">約1時間</span>
                   </div>
                   <p class="flow-lead">漠然とした段階でも大丈夫です。</p>
                   <p class="flow-do-label">すること</p>
@@ -2086,7 +2078,7 @@
                 <span class="ph-label">PHASE 02</span>
                 <h2>ご契約</h2>
                 <span class="ph-range">STEP 04</span>
-                <p class="ph-note">工事内容・工期・お支払いの条件を書面で明示してから契約します。</p>
+                <p class="ph-note">内容・工期・お支払いを書面で明示してから契約します。</p>
               </div>
 
               <article class="flow-step flow-step--detail reverse" id="step-04">
@@ -2112,7 +2104,7 @@
                 <span class="ph-label">PHASE 03</span>
                 <h2>施工からお引き渡しまで</h2>
                 <span class="ph-range">STEP 05 – 06</span>
-                <p class="ph-note">近隣へのご挨拶から着工し、進み具合を随時ご報告します。</p>
+                <p class="ph-note">近隣へご挨拶して着工し、進み具合をご報告します。</p>
               </div>
 
               <article class="flow-step flow-step--detail" id="step-05">
@@ -2131,11 +2123,11 @@
                     <li>生活への影響を抑えた工程にします</li>
                   </ul>
                   <ul class="flow-substeps" aria-label="工事の小工程">
-                    <li><span class="sn">5-1</span><span><strong>解体・撤去</strong> ― 既存部分を丁寧に解体し、廃材を搬出します</span></li>
-                    <li><span class="sn">5-2</span><span><strong>下地づくり</strong> ― 壁・床・天井の下地を整えます</span></li>
-                    <li><span class="sn">5-3</span><span><strong>配管・電気工事</strong> ― 給排水と配線を新しい間取りに合わせます</span></li>
-                    <li><span class="sn">5-4</span><span><strong>内装工事</strong> ― 設備の設置と内装の造作を進めます</span></li>
-                    <li><span class="sn">5-5</span><span><strong>仕上げ・清掃</strong> ― 最終の仕上げと清掃、動作確認を行います</span></li>
+                    <li><span class="sn">5-1</span><span><strong>解体・撤去</strong>既存部分を解体し、廃材を搬出</span></li>
+                    <li><span class="sn">5-2</span><span><strong>下地づくり</strong>壁・床・天井の下地を整える</span></li>
+                    <li><span class="sn">5-3</span><span><strong>配管・電気工事</strong>給排水と配線を間取りに合わせる</span></li>
+                    <li><span class="sn">5-4</span><span><strong>内装工事</strong>設備の設置と内装の造作</span></li>
+                    <li><span class="sn">5-5</span><span><strong>仕上げ・清掃</strong>最終仕上げ・清掃と動作確認</span></li>
                   </ul>
                   <p class="flow-cust"><span class="clabel">お客様にしていただくこと</span><span>気になる点は、その場でお声がけください</span></p>
                 </div>
