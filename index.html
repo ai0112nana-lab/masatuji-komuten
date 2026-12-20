@@ -448,6 +448,17 @@
       html.js .work-card.pre{opacity:0;transform:translateY(18px)}
       .works-empty{margin:0;padding:56px 0;color:var(--ink-2);font-size:15px;text-align:center;border:1px dashed var(--line)}
       .work-note{margin-top:48px}
+      /* Works pagination: plain numbers, orange marks the current
+         page. Six cases per page, so 18 cases make three pages. */
+      .works-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:64px;position:relative;z-index:1}
+      .works-pager button{
+        min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;
+        background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+      }
+      .works-pager button:hover{border-color:var(--accent);color:var(--accent-deep)}
+      .works-pager button[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .works-pager button:disabled{opacity:.35;cursor:default}
+      .works-pager button:disabled:hover{border-color:var(--line);color:var(--ink)}
 
       /* ---------- Home works slider (top page only) ----------
          Pattern borrowed from reference sliders, rebuilt in Masatsuji's
@@ -1372,7 +1383,7 @@
                 <p>神戸市西区を中心に手がけた、住まいとお店の事例です。（掲載写真は施工イメージです）</p>
               </div>
               <div class="slider-meta">
-                <span class="slider-counter" aria-hidden="true"><span class="cur" id="sliderCur">01</span> / 08</span>
+                <span class="slider-counter" aria-hidden="true"><span class="cur" id="sliderCur">01</span> / <span id="sliderTotal">08</span></span>
                 <span class="slider-mini-nav">
                   <button class="slider-arrow mini" id="sliderPrevM" type="button" aria-label="前の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
                   <button class="slider-arrow mini" id="sliderNextM" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1387,7 +1398,7 @@
               <button class="slider-arrow next" id="sliderNext" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
             <p class="works-more">
-              <a class="more-link" href="#/works" data-nav="works">施工事例をすべて見る（全8件）<span aria-hidden="true"> →</span></a>
+              <a class="more-link" href="#/works" data-nav="works">施工事例をすべて見る（全18件）<span aria-hidden="true"> →</span></a>
             </p>
           </div>
         </section>
@@ -1776,6 +1787,7 @@
               </div>
               <div>
                 <div class="work-grid" id="worksGrid"></div>
+                <nav class="works-pager" id="worksPager" aria-label="施工事例のページ切り替え"></nav>
                 <p class="works-empty" id="worksEmpty" hidden>このカテゴリの事例は、現在掲載準備中です。他のカテゴリもぜひご覧ください。</p>
                 <p class="note work-note">※ 掲載の写真はイメージです。費用は工事内容・面積・仕様により変わりますので、目安としてご覧ください。</p>
               </div>
@@ -2325,6 +2337,103 @@
           place: "神戸市垂水区・美容サロン", period: "約5週間", area: "約38㎡", cost: "約520万円〜"
         }
       ];
+      /* Cases 9-18 (added 2026-12-20 so the works page paginates:
+         18 cases, six per page, three pages). Photos reuse the
+         existing placeholder images for now — the page already
+         notes that photos are images for illustration; swap in
+         real case photos when they arrive. */
+      WORKS.push(
+        {
+          id: 9, cat: "home", catLabel: "住宅リフォーム", catShort: "リフォーム", room: "リビング・ダイニング", region: "神戸市西区",
+          title: "光が回る吹き抜けで、明るくなったLDK",
+          tags: ["神戸市西区", "吹き抜け", "間取り変更"],
+          img: WORKS[0].img, alt: "吹き抜けのある明るいリビングダイニングのイメージ",
+          desc: "壁で仕切られていたリビングとダイニングをひとつながりにし、吹き抜けから光が回る明るいLDKへ。家族の気配を感じながら過ごせる空間になりました。",
+          content: "間取り変更、吹き抜け新設、内装工事",
+          place: "神戸市西区・戸建て住宅", period: "約8週間", area: "約24畳", cost: "約420万円〜"
+        },
+        {
+          id: 10, cat: "home", catLabel: "住宅リフォーム", catShort: "リフォーム", room: "キッチン", region: "神戸市須磨区",
+          title: "回遊できるアイランドで、朝の支度が軽やかに",
+          tags: ["神戸市須磨区", "アイランドキッチン", "家事動線"],
+          img: WORKS[1].img, alt: "アイランドキッチンのイメージ",
+          desc: "行き止まりだったキッチンを回遊できるアイランド型に。朝の支度が家族とぶつからず、配膳も片付けも軽やかになりました。",
+          content: "アイランドキッチン新設、給排水・電気工事、内装工事",
+          place: "神戸市須磨区・戸建て住宅", period: "約4週間", area: "約7畳", cost: "約210万円〜"
+        },
+        {
+          id: 11, cat: "home", catLabel: "住宅リフォーム", catShort: "リフォーム", room: "寝室", region: "神戸市西区",
+          title: "畳の小上がりで、眠りとくつろぎを分ける寝室",
+          tags: ["神戸市西区", "小上がり", "畳"],
+          img: WORKS[2].img, alt: "畳の小上がりのある寝室のイメージ",
+          desc: "寝室の一角に畳の小上がりを造作。ベッドで眠り、小上がりでくつろぐ。収納も兼ねて、部屋がすっきり片付くようになりました。",
+          content: "小上がり造作、収納新設、内装工事",
+          place: "神戸市西区・戸建て住宅", period: "約3週間", area: "約10畳", cost: "約140万円〜"
+        },
+        {
+          id: 12, cat: "home", catLabel: "住宅リフォーム", catShort: "リフォーム", room: "洗面・脱衣", region: "明石市",
+          title: "洗濯から干すまでが一か所で済む洗面室",
+          tags: ["明石市", "洗面室", "家事ラク"],
+          img: WORKS[3].img, alt: "明るい洗面室のイメージ",
+          desc: "洗面・脱衣・洗濯干しを一か所に集約。室内干しスペースと造作棚で、雨の日の洗濯も家の中で完結するようになりました。",
+          content: "洗面化粧台交換、室内干し新設、造作棚、内装工事",
+          place: "明石市・戸建て住宅", period: "約2週間", area: "約5畳", cost: "約95万円〜"
+        },
+        {
+          id: 13, cat: "home", catLabel: "住宅リフォーム", catShort: "リフォーム", room: "外壁・屋根", region: "神戸市西区",
+          title: "色を整えて、街並みにすっと馴染む外観へ",
+          tags: ["神戸市西区", "外壁塗装", "屋根"],
+          img: WORKS[5].img, alt: "塗り替え後の住宅外観のイメージ",
+          desc: "色あせていた外壁と屋根を塗り替え、雨どいも交換。落ち着いた色味で、街並みにすっと馴染む佇まいになりました。",
+          content: "外壁・屋根塗装、雨どい交換、シーリング工事",
+          place: "神戸市西区・戸建て住宅", period: "約3週間", area: "外壁 約130㎡", cost: "約160万円〜"
+        },
+        {
+          id: 14, cat: "shop", catLabel: "店舗・施設施工", catShort: "店舗施工", room: "クリニック", region: "神戸市西区",
+          title: "待ち時間がほっとする、木の待合のあるクリニック",
+          tags: ["神戸市西区", "クリニック", "待合室"],
+          img: WORKS[7].img, alt: "木の温もりのあるクリニック待合室のイメージ",
+          desc: "テナントをクリニックに改装。木の造作ベンチと間接照明で、待ち時間がほっとする待合室に。診察室まわりの動線も整えました。",
+          content: "店舗改装工事（内装・電気・給排水・造作家具）",
+          place: "神戸市西区・クリニック", period: "約7週間", area: "約62㎡", cost: "約780万円〜"
+        },
+        {
+          id: 15, cat: "shop", catLabel: "店舗・施設施工", catShort: "店舗施工", room: "ベーカリー", region: "神戸市垂水区",
+          title: "焼きたての香りが通りに届くベーカリー",
+          tags: ["神戸市垂水区", "ベーカリー", "店舗新装"],
+          img: WORKS[6].img, alt: "木のカウンターのあるベーカリーのイメージ",
+          desc: "空き店舗をベーカリーに新装。大きな開口と木の陳列棚で、焼きたての香りと様子が通りに届く、入りやすい店構えになりました。",
+          content: "店舗新装工事（内装・厨房設備・電気・給排水）",
+          place: "神戸市垂水区・ベーカリー", period: "約6週間", area: "約40㎡", cost: "約540万円〜"
+        },
+        {
+          id: 16, cat: "shop", catLabel: "店舗・施設施工", catShort: "店舗施工", room: "事務所", region: "神戸市西区",
+          title: "来客を気持ちよく迎える、木の受付のある事務所",
+          tags: ["神戸市西区", "事務所", "受付"],
+          img: WORKS[4].img, alt: "木の受付カウンターのある事務所エントランスのイメージ",
+          desc: "事務所のエントランスを改装。木の受付カウンターと収納壁で、来客を気持ちよく迎え、働く人の動線もすっきりしました。",
+          content: "事務所改装工事（内装・造作家具・電気）",
+          place: "神戸市西区・事務所", period: "約4週間", area: "約55㎡", cost: "約380万円〜"
+        },
+        {
+          id: 17, cat: "consult", catLabel: "新築・リノベーション相談", catShort: "新築相談", room: "新築のご相談", region: "神戸市西区",
+          title: "土地探しの段階から寄り添う、新築のご相談",
+          tags: ["神戸市西区", "新築相談", "土地探し"],
+          img: WORKS[5].img, alt: "新築住宅の外観イメージ",
+          desc: "土地探しの段階からのご相談。候補地の日当たりや将来の暮らし方を一緒に確かめながら、無理のない家づくりの進め方をご提案します。",
+          content: "新築のご相談（土地探しの同行、概算費用のご案内）",
+          place: "神戸市西区", period: "相談・見積もり無料", area: "—", cost: "ご相談ください"
+        },
+        {
+          id: 18, cat: "consult", catLabel: "新築・リノベーション相談", catShort: "リノベ相談", room: "中古住宅のご相談", region: "神戸市須磨区",
+          title: "買う前に一緒に見る、中古住宅リノベーションのご相談",
+          tags: ["神戸市須磨区", "中古住宅", "リノベーション相談"],
+          img: WORKS[0].img, alt: "リノベーション後のリビングのイメージ",
+          desc: "中古住宅の購入前に現地を一緒に確認し、直すべきところと費用の目安をご案内。買ってから後悔しないためのご相談です。",
+          content: "中古住宅購入前の現地確認、リノベーションの概算ご案内",
+          place: "神戸市須磨区", period: "相談・見積もり無料", area: "—", cost: "ご相談ください"
+        }
+      );
 
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -2375,6 +2484,8 @@
           + '<span class="work-data">' + dataLine(w) + '</span>'
           + '</span></button>';
       }
+      var sliderTotal = document.getElementById("sliderTotal");
+      if (sliderTotal) sliderTotal.textContent = ("0" + WORKS.length).slice(-2);
       var sliderTrack = document.getElementById("sliderTrack");
       var sliderViewport = document.getElementById("sliderViewport");
       var sliderCur = document.getElementById("sliderCur");
@@ -2916,60 +3027,100 @@
       });
       window.addEventListener("hashchange", route);
 
-      /* ---------- Works filter: staggered re-flow (motion 2) ---------- */
+      /* ---------- Works filter + pagination ----------
+         Six cases per page. The filter tabs and the pager share one
+         state: changing the filter returns to page 1, and the pager
+         counts only the cases the filter leaves. Cards stay in the
+         DOM; the view simply shows the current page's slice. */
+      var WORKS_PER_PAGE = 6;
+      var worksFilter = "all";
+      var worksFilterLabel = "すべて";
+      var worksPageNum = 1;
       var filterCount = document.getElementById("filterCount");
-      function updateFilterCount(n, label) {
-        if (filterCount) filterCount.innerHTML = "「" + label + "」 <strong>" + n + "件</strong>";
-        var empty = document.getElementById("worksEmpty");
-        if (empty) empty.hidden = n !== 0;
+      var worksPager = document.getElementById("worksPager");
+      function worksMatching() {
+        return WORKS.filter(function (w) {
+          return worksFilter === "all" || w.cat === worksFilter;
+        });
       }
-      updateFilterCount(WORKS.length, "すべて");
-      var filtering = false;
+      function renderWorksPager(totalPages) {
+        if (!worksPager) return;
+        if (totalPages <= 1) { worksPager.innerHTML = ""; return; }
+        var html = '<button type="button" data-page="prev"'
+          + (worksPageNum <= 1 ? " disabled" : "") + ">前へ</button>";
+        for (var i = 1; i <= totalPages; i++) {
+          html += '<button type="button" data-page="' + i + '"'
+            + (i === worksPageNum ? ' aria-current="page"' : "")
+            + ' aria-label="' + i + 'ページ目">' + i + "</button>";
+        }
+        html += '<button type="button" data-page="next"'
+          + (worksPageNum >= totalPages ? " disabled" : "") + ">次へ</button>";
+        worksPager.innerHTML = html;
+      }
+      function applyWorksView(animate) {
+        var matching = worksMatching();
+        var totalPages = Math.max(1, Math.ceil(matching.length / WORKS_PER_PAGE));
+        if (worksPageNum > totalPages) worksPageNum = totalPages;
+        if (worksPageNum < 1) worksPageNum = 1;
+        var pageIds = {};
+        matching.slice((worksPageNum - 1) * WORKS_PER_PAGE, worksPageNum * WORKS_PER_PAGE)
+          .forEach(function (w) { pageIds[w.id] = true; });
+        var cards = Array.prototype.slice.call(worksGrid.querySelectorAll(".work-card"));
+        var visible = [];
+        cards.forEach(function (card) {
+          var id = parseInt(card.getAttribute("data-work"), 10);
+          var show = !!pageIds[id];
+          card.style.display = show ? "" : "none";
+          if (show) visible.push(card);
+        });
+        if (filterCount) {
+          filterCount.innerHTML = "「" + worksFilterLabel + "」 <strong>"
+            + matching.length + "件</strong>";
+        }
+        var empty = document.getElementById("worksEmpty");
+        if (empty) empty.hidden = matching.length !== 0;
+        renderWorksPager(totalPages);
+        if (animate && !reduced) {
+          visible.forEach(function (card, i) {
+            card.classList.add("pre");
+            card.style.transitionDelay = (i * 70) + "ms";
+          });
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              visible.forEach(function (card) { card.classList.remove("pre"); });
+              setTimeout(function () {
+                visible.forEach(function (card) { card.style.transitionDelay = ""; });
+              }, visible.length * 70 + 550);
+            });
+          });
+        }
+      }
+      applyWorksView(false);
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          if (filtering) return;
           document.querySelectorAll(".tab-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
           btn.setAttribute("aria-pressed", "true");
-          var f = btn.getAttribute("data-filter");
-          var cards = Array.prototype.slice.call(worksGrid.querySelectorAll(".work-card"));
-          if (reduced) {
-            var n0 = 0;
-            cards.forEach(function (card) {
-              var w = WORKS.filter(function (x) { return x.id === parseInt(card.getAttribute("data-work"), 10); })[0];
-              var match = (f === "all" || w.cat === f);
-              card.style.display = match ? "" : "none";
-              if (match) n0++;
-            });
-            updateFilterCount(n0, btn.textContent.trim());
-            return;
-          }
-          filtering = true;
-          cards.forEach(function (card) { card.classList.add("pre"); });
-          setTimeout(function () {
-            var shown = 0;
-            var visible = [];
-            cards.forEach(function (card) {
-              var w = WORKS.filter(function (x) { return x.id === parseInt(card.getAttribute("data-work"), 10); })[0];
-              var match = (f === "all" || w.cat === f);
-              card.style.display = match ? "" : "none";
-              if (match) { shown++; visible.push(card); }
-            });
-            updateFilterCount(shown, btn.textContent.trim());
-            visible.forEach(function (card, i) {
-              card.style.transitionDelay = (i * 70) + "ms";
-            });
-            requestAnimationFrame(function () {
-              requestAnimationFrame(function () {
-                visible.forEach(function (card) { card.classList.remove("pre"); });
-                setTimeout(function () {
-                  visible.forEach(function (card) { card.style.transitionDelay = ""; });
-                  filtering = false;
-                }, visible.length * 70 + 550);
-              });
-            });
-          }, 260);
+          worksFilter = btn.getAttribute("data-filter");
+          worksFilterLabel = btn.textContent.trim();
+          worksPageNum = 1;
+          applyWorksView(true);
         });
       });
+      if (worksPager) {
+        worksPager.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-page]");
+          if (!btn || btn.disabled) return;
+          var v = btn.getAttribute("data-page");
+          if (v === "prev") worksPageNum--;
+          else if (v === "next") worksPageNum++;
+          else worksPageNum = parseInt(v, 10);
+          applyWorksView(true);
+          var tabs = document.querySelector(".works-tabs");
+          if (tabs) {
+            tabs.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+          }
+        });
+      }
 
       /* ---------- Mobile menu ---------- */
       var menuBtn = document.getElementById("menuBtn");
