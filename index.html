@@ -2931,7 +2931,7 @@
           var cardCentre = r.left + r.width / 2;
           var dist = Math.abs(cardCentre - centre) / step;
           var t = Math.min(1, dist);
-          var s = 1 - 0.05 * t;
+          var s = 1 - 0.18 * t;
           ph.style.transformOrigin = cardCentre < centre - 1 ? "100% 50%" : (cardCentre > centre + 1 ? "0% 50%" : "50% 50%");
           ph.style.transform = "scale(" + s.toFixed(4) + ")";
           /* caption visibility follows the SAME centre judgement:
