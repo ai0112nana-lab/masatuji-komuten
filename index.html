@@ -533,10 +533,10 @@
           overscroll-behavior-x:contain;
         }
         .slider-viewport::-webkit-scrollbar{display:none}
-        .slider-track{gap:8px;transform:none!important;transition:none;padding-top:2px;padding-bottom:8px}
-        .slider-track .work-card{flex:0 0 88%;scroll-snap-align:center;scroll-snap-stop:always}
-        .slider-track .work-card:first-child{margin-left:6%}
-        .slider-track .work-card:last-child{margin-right:6%}
+        .slider-track{gap:12px;transform:none!important;transition:none;padding-top:2px;padding-bottom:8px}
+        .slider-track .work-card{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always}
+        .slider-track .work-card:first-child{margin-left:9%}
+        .slider-track .work-card:last-child{margin-right:9%}
         /* the photo (not the card) carries the centre-emphasis scale;
            layout and snap positions are unaffected by the transform */
         .slider-card .ph{will-change:transform}
@@ -565,8 +565,8 @@
         .slider-counter{font-size:18px}
         .slider-counter .cur{font-size:24px}
         .slider-mini-nav{display:none!important}
-        .slider-track{gap:8px}
-        .slider-track .work-card{flex-basis:88%}
+        .slider-track{gap:12px}
+        .slider-track .work-card{flex-basis:82%}
         .slider-card .work-body h3{
           font-size:17px;line-height:1.65;min-height:0;
           display:block;-webkit-line-clamp:unset;-webkit-box-orient:unset;overflow:visible;
@@ -2911,7 +2911,7 @@
           var cardCentre = r.left + r.width / 2;
           var dist = Math.abs(cardCentre - centre) / step;
           var t = Math.min(1, dist);
-          var s = 1 - 0.15 * t;
+          var s = 1 - 0.05 * t;
           ph.style.transformOrigin = cardCentre < centre - 1 ? "100% 50%" : (cardCentre > centre + 1 ? "0% 50%" : "50% 50%");
           ph.style.transform = "scale(" + s.toFixed(4) + ")";
           /* caption visibility follows the SAME centre judgement:
@@ -3376,6 +3376,25 @@
         menuBtn.classList.toggle("open", open);
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
         menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+      });
+      /* Tapping anywhere outside the open menu (or pressing Escape)
+         closes it too, not just the X button. */
+      function closeMobileNav() {
+        var nav = document.getElementById("mobileNav");
+        if (!nav.classList.contains("open")) return;
+        nav.classList.remove("open");
+        menuBtn.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "メニューを開く");
+      }
+      document.addEventListener("click", function (e) {
+        var nav = document.getElementById("mobileNav");
+        if (!nav.classList.contains("open")) return;
+        if (nav.contains(e.target) || menuBtn.contains(e.target)) return;
+        closeMobileNav();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeMobileNav();
       });
 
       /* ---------- Contact form (honest: preview only on this temporary site) ---------- */
