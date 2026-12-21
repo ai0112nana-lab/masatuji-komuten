@@ -534,12 +534,12 @@
         }
         .slider-viewport::-webkit-scrollbar{display:none}
         .slider-track{gap:12px;transform:none!important;transition:none;padding-top:2px;padding-bottom:8px}
-        .slider-track .work-card{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always}
-        .slider-track .work-card:first-child{margin-left:9%}
-        .slider-track .work-card:last-child{margin-right:9%}
+        .slider-track .work-card{flex:0 0 74%;scroll-snap-align:center;scroll-snap-stop:always}
+        .slider-track .work-card:first-child{margin-left:13%}
+        .slider-track .work-card:last-child{margin-right:13%}
         /* the photo (not the card) carries the centre-emphasis scale;
            layout and snap positions are unaffected by the transform */
-        .slider-card .ph{will-change:transform}
+        .slider-card .ph{will-change:transform;aspect-ratio:16/10;border-radius:16px}
         /* Peek cards show the photo ONLY: the caption under a side
            photo (category / region / title / data line) stays laid
            out but invisible until its card becomes the centred one.
@@ -566,7 +566,7 @@
         .slider-counter .cur{font-size:24px}
         .slider-mini-nav{display:none!important}
         .slider-track{gap:12px}
-        .slider-track .work-card{flex-basis:82%}
+        .slider-track .work-card{flex-basis:74%}
         .slider-card .work-body h3{
           font-size:17px;line-height:1.65;min-height:0;
           display:block;-webkit-line-clamp:unset;-webkit-box-orient:unset;overflow:visible;
