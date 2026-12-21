@@ -238,7 +238,7 @@
         margin:16px 0 16px;line-height:1.45;letter-spacing:.03em;color:var(--ink);
       }
       .sec-head p{margin:0;color:var(--ink-2);max-width:640px;font-size:17px;line-height:1.9}
-      .more-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.04em;position:relative;padding-bottom:4px}
+      .more-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em;position:relative;padding-bottom:4px}
       .more-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transition:background .25s}
       .more-link:hover{color:var(--accent-deep)}
       .more-link:hover::after{background:var(--accent-deep)}
@@ -1184,6 +1184,11 @@
         #page-flow .flow-phase:first-of-type{margin-top:52px}
         #page-flow .flow-photo-band + .flow-phase{margin-top:40px}
         #page-flow .flow-step--detail + .flow-step--detail{margin-top:76px}
+        /* Phone: photo on top at full column width, text below it.
+           (The ID rule above otherwise keeps the two-column grid.) */
+        #page-flow .flow-step--detail{grid-template-columns:1fr;gap:0;align-items:start}
+        #page-flow .flow-step .flow-photo{order:0;width:100%;margin-bottom:22px}
+        #page-flow .flow-step .flow-text{order:1}
         #page-flow .flow-photo{aspect-ratio:3/2}
       }
       /* Keep the sub-step cards responsive despite the ID selector
@@ -1449,6 +1454,7 @@
         .kod-split .txt{padding:0 20px 26px}
         .svc-more{margin-top:56px}
         .svc-more .more-link{font-size:17px}
+        .more-link{font-size:17px}
         .work-grid{grid-template-columns:1fr;gap:44px}
         .tab-count{width:100%;margin:0;padding:0 0 12px}
         .wd-pair{grid-template-columns:1fr}
@@ -1800,7 +1806,7 @@
               <p class="note" style="margin-top:10px">上棟工事の様子。地元の職人とともに、安全第一で工事を進めます。</p>
             </div>
             <p style="margin-top:36px;position:relative;z-index:1">
-              <a class="more-link" href="#/profile" data-nav="profile" style="font-size:15.5px">会社概要を詳しく見る（設立・沿革・許可など） →</a>
+              <a class="more-link" href="#/profile" data-nav="profile">会社概要を詳しく見る（設立・沿革・許可など） →</a>
             </p>
           </div>
         </section>
