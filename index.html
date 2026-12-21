@@ -504,7 +504,9 @@
       .slider-arrow.mini{position:static;transform:none;width:38px;height:38px;border-width:1.5px}
       .slider-arrow.mini svg{width:15px;height:15px}
       .works-more{margin:44px 0 0;text-align:center;position:relative;z-index:1}
-      .works-more .more-link{font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em}
+      .works-more .more-link{font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em;border:1.5px solid var(--ink);background:#fff;padding:18px 48px;transition:background .25s,color .25s,border-color .25s}
+      .works-more .more-link::after{display:none}
+      .works-more .more-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
       @media (max-width:1020px){
         /* Tablet & phone: NO arrow buttons. The slider becomes a
            native horizontal scroll with snap: swipe / scroll to move,
@@ -1619,7 +1621,7 @@
               <button class="slider-arrow next" id="sliderNext" type="button" aria-label="次の事例へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
             <p class="works-more">
-              <a class="more-link" href="#/works" data-nav="works">施工事例をすべて見る（全18件）<span aria-hidden="true"> →</span></a>
+              <a class="more-link" href="#/works" data-nav="works">一覧を見る<span aria-hidden="true"> →</span></a>
             </p>
           </div>
         </section>
