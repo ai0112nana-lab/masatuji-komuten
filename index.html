@@ -239,9 +239,9 @@
       }
       .sec-head p{margin:0;color:var(--ink-2);max-width:640px;font-size:17px;line-height:1.9}
       .more-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.04em;position:relative;padding-bottom:4px}
-      .more-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(.35);transform-origin:left;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+      .more-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transition:background .25s}
       .more-link:hover{color:var(--accent-deep)}
-      .more-link:hover::after{transform:scaleX(1)}
+      .more-link:hover::after{background:var(--accent-deep)}
 
       /* ---------- Kodawari ---------- */
       /* 1) text on the cream ground beside its photo, exactly like 02:
@@ -312,7 +312,7 @@
       .svc-photo:hover img{transform:scale(1.03)}
       .svc-text{min-width:0}
       .svc-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
-      .svc-num{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:24px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+      .svc-num{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:36px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
       .svc-en{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
       .svc-title{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:23px;line-height:1.55;color:var(--ink);letter-spacing:.03em;margin:0 0 8px}
       .svc-name{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-2);margin:0 0 16px}
@@ -323,9 +323,9 @@
         display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;
         color:var(--ink);text-decoration:none;letter-spacing:.04em;position:relative;padding-bottom:4px;
       }
-      .svc-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+      .svc-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transition:background .25s}
       .svc-link:hover,.svc-link:focus-visible{color:var(--accent-deep)}
-      .svc-link:hover::after,.svc-link:focus-visible::after{transform:scaleX(1)}
+      .svc-link:hover::after,.svc-link:focus-visible::after{background:var(--accent-deep)}
       .svc-link .arr{transition:transform .3s cubic-bezier(.6,0,.2,1)}
       .svc-link:hover .arr{transform:translateX(4px)}
       /* Services blocks are always fully visible at rest — no
@@ -334,8 +334,6 @@
       html.js .svc-block{opacity:1;transform:none}
       .svc-more{margin:88px 0 0;text-align:center;position:relative;z-index:1}
       .svc-more .more-link{font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em}
-      .svc-more .more-link::after{transform:scaleX(0)}
-      .svc-more .more-link:hover::after,.svc-more .more-link:focus-visible::after{transform:scaleX(1)}
       /* ---------- Services quick guide (home, under the hero) ----------
          Editorial index, not a miniature of the detail section:
          no photos, no catch-copy headlines — the grade comes from
@@ -507,8 +505,6 @@
       .slider-arrow.mini svg{width:15px;height:15px}
       .works-more{margin:44px 0 0;text-align:center;position:relative;z-index:1}
       .works-more .more-link{font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em}
-      .works-more .more-link::after{transform:scaleX(0)}
-      .works-more .more-link:hover::after,.works-more .more-link:focus-visible::after{transform:scaleX(1)}
       @media (max-width:1020px){
         /* Tablet & phone: NO arrow buttons. The slider becomes a
            native horizontal scroll with snap: swipe / scroll to move,
@@ -687,8 +683,6 @@
       .flow-period .plabel{flex-shrink:0;font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--ink-2)}
       .flow-more{margin:72px 0 0;text-align:center;position:relative;z-index:1}
       .flow-more .more-link{font-size:19px;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em}
-      .flow-more .more-link::after{transform:scaleX(0)}
-      .flow-more .more-link:hover::after,.flow-more .more-link:focus-visible::after{transform:scaleX(1)}
       /* quiet scroll-in fade only; content is visible without JS after fallback */
       html.js .flow-step{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.3,1)}
       html.js .flow-step.inview{opacity:1;transform:none}
