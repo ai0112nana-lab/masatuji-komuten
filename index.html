@@ -1415,6 +1415,19 @@
            block itself to the right edge: logo left, hamburger right */
         .header-cta{margin-left:auto}
         .menu-btn{display:flex;margin-left:0;width:48px;height:48px;flex-shrink:0}
+        /* Phone menu: right-side drawer over a dimmed page, like the
+           reference Nana showed (2026-12-22). White panel, full
+           height, plain list with hairline dividers; tapping the
+           dimmed area or the X closes it. */
+        header.site::after{content:"";position:fixed;inset:0;background:rgba(38,26,16,.48);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:3}
+        header.site:has(.mobile-nav.open)::after{opacity:1;pointer-events:auto}
+        .mobile-nav{display:block;position:fixed;top:0;right:0;z-index:4;width:min(78vw,340px);height:100dvh;background:#fff;border-top:none;box-shadow:-18px 0 44px rgba(59,42,26,.18);padding:76px 0 32px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .34s cubic-bezier(.65,0,.25,1),visibility 0s linear .34s}
+        .mobile-nav.open{transform:translateX(0);visibility:visible;transition:transform .34s cubic-bezier(.65,0,.25,1)}
+        .mobile-nav a{padding:19px 26px;font-size:16px;border-bottom:1px solid #EDE4D8}
+        .mobile-nav .nav-close{position:absolute;top:14px;right:14px;width:48px;height:48px;border:none;background:transparent;cursor:pointer;padding:0}
+        .mobile-nav .nav-close::before,.mobile-nav .nav-close::after{content:"";position:absolute;left:14px;top:23px;width:20px;height:2.5px;background:var(--ink)}
+        .mobile-nav .nav-close::before{transform:rotate(45deg)}
+        .mobile-nav .nav-close::after{transform:rotate(-45deg)}
         .header-hours{display:none}
         .greeting{grid-template-columns:1fr}
         .greeting .ph{aspect-ratio:3/2}
@@ -1519,6 +1532,7 @@
         </div>
       </div>
       <nav class="mobile-nav" id="mobileNav" aria-label="モバイルメニュー">
+          <button class="nav-close" id="navClose" type="button" aria-label="メニューを閉じる"></button>
         <a href="#/home" data-nav="home">トップ</a>
         <a href="#/about" data-nav="about">正辻工務店について</a>
         <a href="#/services" data-nav="services">事業内容</a>
@@ -3166,6 +3180,7 @@
         menuBtnEl.classList.remove("open");
         menuBtnEl.setAttribute("aria-expanded", "false");
         menuBtnEl.setAttribute("aria-label", "メニューを開く");
+        document.body.style.overflow = "";
         window.scrollTo(0, 0);
         if (pendingAnchor) {
           var anchorEl = document.getElementById(pendingAnchor);
@@ -3190,6 +3205,17 @@
           }, 320);
         }
       }
+
+      /* Logo: already on the top page, the hash does not change, so
+         no route fires — scroll back to the top instead. */
+      document.querySelectorAll(".logo").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          if (currentPage === "home") {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+          }
+        });
+      });
 
       function showPage(name) {
         /* Instant: swap now, fade the new page in. Never blocks. */
@@ -3376,6 +3402,7 @@
         menuBtn.classList.toggle("open", open);
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
         menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+        document.body.style.overflow = open ? "hidden" : "";
       });
       /* Tapping anywhere outside the open menu (or pressing Escape)
          closes it too, not just the X button. */
@@ -3386,7 +3413,9 @@
         menuBtn.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.setAttribute("aria-label", "メニューを開く");
+        document.body.style.overflow = "";
       }
+      document.getElementById("navClose").addEventListener("click", closeMobileNav);
       document.addEventListener("click", function (e) {
         var nav = document.getElementById("mobileNav");
         if (!nav.classList.contains("open")) return;
