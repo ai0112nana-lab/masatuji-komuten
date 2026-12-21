@@ -1415,6 +1415,12 @@
            block itself to the right edge: logo left, hamburger right */
         .header-cta{margin-left:auto}
         .menu-btn{display:flex;margin-left:0;width:48px;height:48px;flex-shrink:0}
+        /* Sticky header does not stick on some phones (overflow-x
+           clip on html/body), which left a gap above the drawer
+           when scrolled. Fix the header on phone/tablet instead
+           and pad the body by its measured height. */
+        header.site{position:fixed;top:0;left:0;right:0}
+        body{padding-top:var(--header-h,79px)}
         /* Phone menu: right-side drawer over a dimmed page, like the
            reference Nana showed (2026-12-22). White panel, full
            height, plain list with hairline dividers; tapping the
