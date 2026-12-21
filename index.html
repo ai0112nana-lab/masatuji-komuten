@@ -118,7 +118,7 @@
       .btn.ghost:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       .btn .arr{font-weight:400;transition:transform .25s ease}
       .btn:hover .arr{transform:translateX(4px)}
-      .menu-btn{display:none;margin-left:auto;background:transparent;border:none;border-radius:0;box-shadow:none;width:48px;height:48px;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+      .menu-btn{display:none;margin-left:auto;background:transparent;border:none;border-radius:0;box-shadow:none;width:48px;height:48px;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
       /* Hamburger bars: ONE shared rule for all three spans — same
          width (20px), same thickness (2.5px), no per-bar overrides,
          and transform:none in the closed state (the X transforms
@@ -131,9 +131,9 @@
          same pixel phase at 100/125/150/200/300% scaling, so all
          three rasterize identically — at the top bar's weight. */
       .menu-btn span{display:block;width:26px;height:4px;flex:none;background:var(--ink);transform:none;transform-origin:50% 50%;transition:transform .25s ease,opacity .25s ease}
-      .menu-btn.open span:nth-child(1){transform:translateY(12px) rotate(45deg)}
+      .menu-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
       .menu-btn.open span:nth-child(2){opacity:0}
-      .menu-btn.open span:nth-child(3){transform:translateY(-12px) rotate(-45deg)}
+      .menu-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
       .mobile-nav{display:none;border-top:1px solid var(--line-soft);background:var(--bg)}
       .mobile-nav.open{display:block}
       .mobile-nav a{display:block;padding:14px 20px;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line-soft)}
@@ -1419,9 +1419,9 @@
            reference Nana showed (2026-12-22). White panel, full
            height, plain list with hairline dividers; tapping the
            dimmed area or the X closes it. */
-        header.site::after{content:"";position:fixed;top:79px;left:0;right:0;bottom:0;background:rgba(38,26,16,.48);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:3}
+        header.site::after{content:"";position:fixed;top:var(--header-h,79px);left:0;right:0;bottom:0;background:rgba(38,26,16,.48);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:3}
         header.site:has(.mobile-nav.open)::after{opacity:1;pointer-events:auto}
-        .mobile-nav{display:block;position:fixed;top:79px;right:0;z-index:4;width:min(78vw,340px);height:calc(100dvh - 79px);background:#fff;border-top:none;box-shadow:-18px 0 44px rgba(59,42,26,.18);padding:10px 0 32px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .34s cubic-bezier(.65,0,.25,1),visibility 0s linear .34s}
+        .mobile-nav{display:block;position:fixed;top:var(--header-h,79px);right:0;z-index:4;width:min(78vw,340px);height:calc(100dvh - var(--header-h,79px));background:#fff;border-top:none;box-shadow:-18px 0 44px rgba(59,42,26,.18);padding:10px 0 32px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .34s cubic-bezier(.65,0,.25,1),visibility 0s linear .34s}
         .mobile-nav.open{transform:translateX(0);visibility:visible;transition:transform .34s cubic-bezier(.65,0,.25,1)}
         .mobile-nav a{padding:19px 26px;font-size:16px;border-bottom:1px solid #EDE4D8}
         .mobile-nav .nav-close{display:none;position:absolute;top:14px;right:14px;width:48px;height:48px;border:none;background:transparent;cursor:pointer;padding:0}
@@ -3393,6 +3393,15 @@
           }
         });
       }
+
+      /* Drawer sits exactly under the header: measure the real
+         header height (it differs by width/device) into a CSS var. */
+      function syncHeaderH() {
+        var h = document.querySelector("header.site");
+        if (h) document.documentElement.style.setProperty("--header-h", h.offsetHeight + "px");
+      }
+      syncHeaderH();
+      window.addEventListener("resize", syncHeaderH);
 
       /* ---------- Mobile menu ---------- */
       var menuBtn = document.getElementById("menuBtn");
